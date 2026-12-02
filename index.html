@@ -3,6 +3,20 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f2e9"><title>庐山博物馆</title>
+<meta name="description" content="浏览庐山博物馆的馆藏文物、数字文物与展览，查询开放时间、场馆位置及参观预约指引。">
+<link rel="preload" as="image" href="assets/folios/0182.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/folios/0181.webp" fetchpriority="high">
+<script>
+const homeNavigationType = performance.getEntriesByType('navigation')[0]?.type
+  ?? ['navigate','reload','back_forward'][performance.navigation?.type];
+if (homeNavigationType === 'reload') {
+  // Drop the old chapter before the browser can scroll to its fragment.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash && location.hash !== '#map') {
+    try { history.replaceState(history.state, '', location.href.split('#')[0]); } catch {}
+  }
+}
+</script>
 <style>
 :root{--paper:#f5f2e9;--ink:#191512;--muted:#68645c;--dark:#15130e;--red:#9d3434;--white:#f6f3e9;--nav:#090a05;--gutter:clamp(24px,5vw,92px);--serif:"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif;--sans:"PingFang SC","Microsoft YaHei",Arial,sans-serif;--ease:cubic-bezier(.22,.7,.18,1)}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:var(--dark);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6}button,input,a{-webkit-tap-highlight-color:transparent}button,input{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;border:0;border-radius:0;color:inherit;background:none}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #b25547;outline-offset:5px}button:disabled{cursor:default;opacity:.35}img{display:block;max-width:100%}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400}h2{font-size:clamp(32px,3.3vw,54px);letter-spacing:.06em;line-height:1.3}h3{font-size:24px}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.plain-action{font-size:14px;min-height:44px;padding:10px 0;display:inline-flex;align-items:center;gap:15px;position:relative}.plain-action:after{content:"";height:1px;position:absolute;left:0;right:0;bottom:8px;background:currentColor;transform:scaleX(.35);transform-origin:left;transition:transform .3s}.plain-action:hover:after{transform:scaleX(1)}.subtle{color:var(--muted);font-size:14px}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(24px,4vh,45px)}.section-heading p{font-size:14px;color:var(--muted);margin-top:10px;letter-spacing:.03em}.section-heading .plain-action{white-space:nowrap}.page-note{font-size:13px;color:var(--muted);margin-top:20px}
@@ -13,15 +27,15 @@
 .overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 40px;max-width:1150px;margin:0 auto}.overview-card{display:block;padding:0;text-align:left;min-width:0}.overview-card .overview-image{height:clamp(145px,23vh,255px);width:100%;object-fit:contain;transition:transform .45s var(--ease);background:transparent}.overview-card:hover .overview-image{transform:scale(1.04)}.overview-card .card-label{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#d9d2c4;margin-top:10px}.overview-card .card-label span:last-child{color:#858174;font-size:12px}.flying-artifact{position:fixed;z-index:25;object-fit:contain;pointer-events:none;will-change:left,top,width,height}
 .news-layout{display:grid;grid-template-columns:1.45fr 1fr;gap:6vw}.news-feature{padding:0;text-align:left;display:block;width:100%}.news-feature img{width:100%;aspect-ratio:2.06;object-fit:cover}.news-feature h3{font-size:28px;margin-top:20px}.news-list{margin-top:22px;display:flex;flex-direction:column;gap:0}.news-row{display:flex;justify-content:space-between;gap:25px;align-items:center;padding:18px 0;text-align:left;font-size:15px;border-bottom:1px solid rgba(45,38,28,.08);line-height:1.6}.news-row span:last-child{font-size:13px;color:#8e887d;white-space:nowrap}.notices h3{font-size:26px;margin:4px 0 16px}.notices .news-row{min-height:70px}.news-row:hover{color:var(--red)}
 .museum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 30px}.museum-card{padding:0;text-align:left;display:block}.museum-card img{width:100%;aspect-ratio:1.51;object-fit:cover}.museum-card figcaption{font-size:15px;line-height:1.5;margin-top:14px}.museum-card:hover img{filter:brightness(1.06)}.museum-card figure{margin:0}.poster-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;align-items:start}.poster-button{display:block;padding:0;transition:transform .35s var(--ease)}.poster-button img{width:100%;aspect-ratio:.8;object-fit:cover}.poster-button:hover{transform:translateY(-7px)}.poster-button:focus-visible{outline-offset:7px}.temporary-image{width:100%;max-height:64vh;object-fit:contain;object-position:center}.temporary-content{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:25px}.temporary-content p{font-size:16px;color:var(--muted)}.artifact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 26px}.artifact-card{display:block;text-align:left;padding:0}.artifact-card img{width:100%;aspect-ratio:.806;object-fit:cover}.artifact-card p{font-size:14px;margin-top:12px;color:#4d4942}.artifact-card:hover img{filter:brightness(1.04)}
-.footer-scene{background:#191512;color:var(--white)}.footer-layout{min-height:calc(100svh - 230px);display:flex;flex-direction:column;justify-content:center}.footer-main{display:grid;grid-template-columns:1.65fr 1fr 1fr 1fr;gap:40px}.footer-brand img{width:200px;height:auto}.footer-brand p{font-size:14px;color:#aaa497;margin-top:22px;line-height:2}.footer-column h3{font-family:var(--sans);font-size:15px;margin-bottom:20px;color:#b6af9f}.footer-column button{display:block;font-size:15px;padding:9px 0;min-height:40px;text-align:left}.footer-column button:hover{color:#c67d6e}.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:12vh;padding-top:30px;border-top:1px solid rgba(225,214,191,.08);font-size:13px;color:#90897c}.footer-bottom button{font-size:13px;color:#c6bdab}.footnotes{margin-top:30px;color:#aaa396;font-size:13px;max-width:850px}.footnotes summary{cursor:pointer;min-height:38px}.footnotes p{margin:12px 0}.footnotes a{text-decoration:underline;text-underline-offset:4px}
+.footer-scene{background:#191512;color:var(--white)}.footer-layout{min-height:calc(100svh - 230px);display:flex;flex-direction:column;justify-content:center}.footer-main{display:grid;grid-template-columns:1.65fr 1fr 1fr 1fr;gap:40px}.footer-brand img{width:200px;height:auto}.footer-brand p{font-size:14px;color:#aaa497;margin-top:22px;line-height:2}.footer-column h3{font-family:var(--sans);font-size:15px;margin-bottom:20px;color:#b6af9f}.footer-column :is(button,a){display:block;font-size:15px;padding:9px 0;min-height:40px;text-align:left}.footer-column :is(button,a):hover{color:#c67d6e}.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:12vh;padding-top:30px;border-top:1px solid rgba(225,214,191,.08);font-size:13px;color:#90897c}.footer-bottom button{font-size:13px;color:#c6bdab}.footnotes{margin-top:30px;color:#aaa396;font-size:13px;max-width:850px}.footnotes summary{cursor:pointer;min-height:38px}.footnotes p{margin:12px 0}.footnotes a{text-decoration:underline;text-underline-offset:4px}
 #progress{position:fixed;z-index:20;left:var(--gutter);right:var(--gutter);bottom:25px;display:flex;align-items:center;justify-content:space-between;gap:24px;color:var(--ink);transition:color .5s}#progress.hidden{opacity:0;pointer-events:none}#progress:before{content:"";position:absolute;inset:-26px calc(-1 * var(--gutter)) -28px;background:linear-gradient(transparent,var(--paper) 40%);z-index:-1;pointer-events:none}.on-dark #progress:before{background:linear-gradient(transparent,var(--dark) 40%)}.on-dark #progress{color:#d9d3c4}.progress-label{font-size:13px;letter-spacing:.08em}.progress-actions{display:flex;gap:6px;align-items:center}.progress-actions button{width:42px;height:42px;padding:12px;display:flex;align-items:center;justify-content:center}.progress-actions svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1}.progress-track{display:flex;gap:8px;align-items:center;margin-right:18px}.progress-track button{width:22px;height:40px;padding:0;position:relative}.progress-track button:after{content:"";position:absolute;left:0;top:19px;right:0;height:2px;background:currentColor;opacity:.2;transition:opacity .4s}.progress-track button.active:after{opacity:1}
 .dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(1000px,calc(100% - 48px));max-width:none;max-height:calc(100svh - 48px);overflow:auto}.dialog::backdrop{background:rgba(8,8,6,.76);backdrop-filter:blur(7px)}.dialog-head{position:sticky;top:0;background:var(--paper);z-index:3;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 32px}.dialog-head h2{font-size:26px}.close-dialog{width:44px;height:44px;font-size:27px;line-height:1;font-family:Arial;font-weight:200;flex:none}.dialog-body{padding:10px 32px 36px}.dialog-body p{margin:14px 0;color:#625d53;line-height:1.9}.dialog-body img{max-height:60svh;width:100%;object-fit:contain}.dialog-body .detail-meta{font-size:14px;color:var(--muted);margin-top:24px}.detail-controls{display:flex;justify-content:space-between;margin-top:16px}.detail-controls button{font-size:14px;padding:10px 0;min-height:44px}.detail-image-shell{background:#e8e4d9;padding:24px}.detail-image-shell.model{background:var(--dark)}.detail-image-shell.model img{max-height:64svh}.menu-dialog{width:min(560px,calc(100% - 36px))}.mobile-nav-list{display:grid;gap:4px}.mobile-nav-list button{text-align:left;min-height:58px;padding:10px 0;font-family:var(--serif);font-size:24px}.mobile-nav-list .small-nav{font-family:var(--sans);font-size:16px;margin-top:12px}.search-input{background:none;border:0;border-bottom:1px solid #a8a092;width:100%;padding:14px 0;font-size:20px;outline:none}.search-results{display:flex;flex-direction:column;margin-top:20px}.search-result{display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;padding:15px 0;font-size:16px}.search-result small{font-size:12px;color:var(--muted)}.service-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:28px 0}.service-actions button,.service-actions a{padding:24px;background:#eae5d9;min-height:110px;display:flex;align-items:center;font-family:var(--serif);font-size:22px;text-align:left}.education-layout{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.education-image{background:var(--dark)}.education-controls{display:flex;gap:24px;margin:20px 0}.education-controls button{padding:10px 0;color:#70685a}.education-controls button.selected{color:var(--red);text-decoration:underline;text-underline-offset:8px}.education-question{font-family:var(--serif);font-size:25px;line-height:1.7}
 .map-dialog{width:100%;height:100svh;max-height:none;max-width:none;margin:0;inset:0;overflow-y:auto;background:var(--paper)}.map-dialog .dialog-head{padding:20px var(--gutter);background:var(--nav);color:var(--white)}.map-layout{padding:10px var(--gutter) 40px;max-width:1800px;margin:0 auto}.map-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:20px}.map-top p{font-size:14px;color:var(--muted);margin-top:12px}.map-controls{display:flex;gap:24px;align-items:center}.map-controls button{min-height:44px;padding:10px 0;font-size:14px;color:#8a8274}.map-controls button.selected{color:var(--ink);box-shadow:inset 0 -1px var(--ink)}.map-visual{position:relative;aspect-ratio:1360/820;max-height:65vh;width:100%;overflow:hidden;background:#f4f1e8}.map-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .65s var(--ease),transform .85s var(--ease);transform:scale(.995)}.map-image.current{opacity:1;transform:scale(1)}.map-bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:25px;margin-top:22px}.map-bottom p{font-size:13px;color:var(--muted);max-width:65ch;line-height:1.8}.map-bottom a{white-space:nowrap}.map-state{font-size:13px;min-width:70px;color:#766e60}.map-status{position:absolute;bottom:16px;left:20px;font-size:12px;color:#4f493f;background:rgba(245,242,233,.87);padding:5px 10px}
 @media(min-width:1600px){.hero-art{object-fit:cover}.museum-card img{max-height:27vh}.poster-grid{gap:28px;max-width:1370px;margin:auto}.poster-button img{max-height:30vh;object-fit:contain}.artifact-grid{max-width:1180px;margin:auto}.artifact-card img{max-height:34vh;object-fit:contain}}
 @media(max-width:1180px){#header{gap:24px}.desktop-nav{gap:18px}.desktop-nav button{font-size:13px;letter-spacing:0}.logo{width:150px;height:auto}.header-tools{gap:9px}.header-tools .reserve{display:none}.digital-layout{grid-template-columns:.75fr 1.25fr}.digital-copy h2{font-size:48px}.stage-counter{gap:16px}.overview-grid{gap:24px}.museum-grid{gap:24px}.footer-main{grid-template-columns:1.4fr 1fr 1fr}.footer-column:last-child{display:none}}
 @media(max-width:900px){:root{--gutter:32px}.desktop-nav{display:none}#header{justify-content:space-between;height:76px}.logo{width:165px}.header-tools{margin-left:auto}.mobile-menu{display:block}.hero-art{top:76px;height:calc(100% - 130px)}.hero-bottom p{max-width:25ch}.scene-scroll{padding-top:100px}.news-layout{gap:35px;grid-template-columns:1.2fr 1fr}.news-row{font-size:14px}.museum-grid{grid-template-columns:repeat(2,1fr)}.poster-grid{grid-template-columns:repeat(5,1fr);gap:16px}.digital-copy h2{font-size:40px}.digital-caption{font-size:22px}.stage-counter{gap:12px;flex-wrap:wrap}.stage-tab{font-size:12px}.overview-grid{gap:22px}.artifact-grid{grid-template-columns:repeat(3,1fr)}.footer-main{gap:30px}.footer-brand img{width:170px}.progress-track{gap:5px;margin-right:5px}.progress-track button{width:16px}.map-visual{max-height:none}.map-top{align-items:center}.service-actions{grid-template-columns:1fr}.service-actions button,.service-actions a{min-height:70px;padding:20px}}
-@media(max-width:620px){:root{--gutter:24px}body{font-size:16px}#header{height:70px;padding:0 21px;gap:12px}.logo{width:150px}.header-tools{gap:10px}.header-tools .language{display:none}.header-tools button{min-width:32px}.mobile-menu{font-size:13px}.hero-desktop{display:none}.hero-mobile{mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 80%,transparent);display:block;top:auto;bottom:135px;height:59%;width:100%;object-fit:cover;object-position:63% center;opacity:.83}.hero-fade{height:34%;bottom:120px;background:linear-gradient(transparent,#090909)}.hero-mobile-title{display:block;position:absolute;top:calc(70px + 9vh);left:var(--gutter);z-index:2}.hero-mobile-title h1{font-size:56px;line-height:1.1;letter-spacing:.05em;color:#f0e9d8}.hero-mobile-title p{font-family:var(--serif);font-size:18px;color:#c7bdac;margin-top:20px;letter-spacing:.18em}.hero-bottom{bottom:58px;align-items:flex-end}.hero-bottom p{font-size:12px;letter-spacing:.08em;max-width:180px;line-height:1.8}.scroll-cue{font-size:13px;gap:14px}.section-heading{align-items:flex-start;margin-bottom:25px}.section-heading h2{font-size:32px}.section-heading p{font-size:13px;max-width:24ch;line-height:1.7}.section-heading .plain-action{font-size:12px;padding-top:0;min-height:32px}.scene-scroll{padding-top:85px;padding-bottom:110px}.digital-layout{display:flex;flex-direction:column;min-height:calc(100svh - 188px);gap:0;justify-content:center}.digital-copy{padding:0;width:100%;align-self:auto;order:0}.digital-copy h2{font-size:34px;line-height:1.3}.digital-copy h2 br{display:block}.digital-caption{font-size:21px;margin-top:12px}.digital-helper{display:none}.stage-counter{gap:20px;margin-top:25px;position:relative}.stage-tab{font-size:12px}.digital-visual{width:min(100%,420px);aspect-ratio:1;max-height:47vh;order:1;margin-top:5px}.overview-grid{grid-template-columns:repeat(2,1fr);gap:22px 18px}.overview-card .overview-image{height:clamp(120px,19vh,180px)}.overview-card .card-label{font-size:12px;margin-top:8px}.overview-card .card-label span:last-child{display:none}.news-layout{display:flex;flex-direction:column;gap:38px}.news-feature h3{font-size:25px}.news-row{font-size:14px;padding:16px 0;gap:15px}.news-row span:last-child{font-size:12px}.notices h3{font-size:25px}.notices .news-row{min-height:60px}.museum-grid{grid-template-columns:1fr 1fr;gap:24px 16px}.museum-card figcaption{font-size:13px;margin-top:10px}.museum-card img{aspect-ratio:1.15;object-fit:cover}.poster-grid{grid-template-columns:repeat(2,1fr);gap:20px 18px}.poster-button img{aspect-ratio:.8}.temporary-image{max-height:none;aspect-ratio:.85;object-fit:cover;object-position:center}.temporary-content{display:block;margin-top:20px}.temporary-content p{font-size:15px;line-height:1.8}.temporary-content .plain-action{margin-top:14px}.artifact-grid{grid-template-columns:repeat(2,1fr);gap:24px 16px}.artifact-card p{font-size:13px;margin-top:9px}.footer-main{grid-template-columns:1fr 1fr;gap:35px 25px}.footer-brand{grid-column:1/-1}.footer-brand p{font-size:13px;margin-top:16px}.footer-column h3{font-size:13px;margin-bottom:12px}.footer-column button{font-size:14px}.footer-column:last-child{display:none}.footer-bottom{margin-top:45px;display:block;font-size:12px}.footer-bottom button{margin-top:16px;padding:0;font-size:13px}.footer-layout{min-height:0}.footnotes{font-size:12px}.floating-menu{top:17px;font-size:13px}.progress-label{font-size:12px;max-width:100px}.progress-track{display:none}#progress{bottom:17px;gap:16px}.progress-actions{gap:12px}.progress-actions button{width:38px;height:38px}.dialog{width:calc(100% - 24px);max-height:calc(100svh - 24px)}.dialog-head{padding:20px}.dialog-head h2{font-size:24px}.dialog-body{padding:0 20px 26px}.dialog-body p{font-size:14px}.detail-image-shell{padding:12px}.dialog-body .detail-meta{font-size:12px}.education-layout{display:flex;flex-direction:column;gap:20px}.education-image{width:100%}.education-image img{height:35vh}.education-question{font-size:23px}.map-dialog{width:100%;max-height:none}.map-dialog .dialog-head{padding:14px 24px}.map-layout{padding-top:5px}.map-top{display:block}.map-top h2{font-size:32px}.map-top p{font-size:13px}.map-controls{margin-top:18px;gap:24px}.map-visual{aspect-ratio:1.1;margin-top:20px}.map-image{object-fit:contain;object-position:center}.map-bottom{display:block}.map-bottom a{margin-top:16px}.map-status{left:12px;bottom:12px}.search-result{font-size:14px}}
-@media(max-height:680px) and (min-width:621px){.scene-scroll{padding-top:75px;padding-bottom:85px}.section-heading{margin-bottom:20px}.section-heading h2{font-size:34px}.digital-layout{min-height:calc(100svh - 160px)}.digital-visual{max-height:74vh}.digital-copy h2{font-size:44px}.digital-caption{margin-top:15px;font-size:22px}.digital-helper{margin-top:12px}.stage-counter{margin-top:25px}.overview-card .overview-image{height:22vh}.overview-grid{gap:15px 30px}.museum-card img{max-height:24vh;object-fit:cover}.museum-grid{gap:20px}.poster-button img{max-height:30vh;object-fit:contain}.poster-grid{row-gap:20px}.hero-bottom{bottom:32px}.hero-art{height:calc(100% - 90px)}#progress{bottom:15px}.footer-bottom{margin-top:7vh}.map-dialog .dialog-head{padding-top:8px;padding-bottom:8px}.map-visual{max-height:58vh}.map-top{margin-bottom:10px}.map-top h2{font-size:28px}}
+@media(max-width:620px){:root{--gutter:24px}body{font-size:16px}#header{height:70px;padding:0 21px;gap:12px}.logo{width:150px}.header-tools{gap:10px}.header-tools .language{display:none}.header-tools button{min-width:32px}.mobile-menu{font-size:13px}.hero-desktop{display:none}.hero-mobile{mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 80%,transparent);display:block;top:auto;bottom:135px;height:59%;width:100%;object-fit:cover;object-position:63% center;opacity:.83}.hero-fade{height:34%;bottom:120px;background:linear-gradient(transparent,#090909)}.hero-mobile-title{display:block;position:absolute;top:calc(70px + 9vh);left:var(--gutter);z-index:2}.hero-mobile-title h1{font-size:56px;line-height:1.1;letter-spacing:.05em;color:#f0e9d8}.hero-mobile-title p{font-family:var(--serif);font-size:18px;color:#c7bdac;margin-top:20px;letter-spacing:.18em}.hero-bottom{bottom:58px;align-items:flex-end}.hero-bottom p{font-size:12px;letter-spacing:.08em;max-width:180px;line-height:1.8}.scroll-cue{font-size:13px;gap:14px}.section-heading{align-items:flex-start;margin-bottom:25px}.section-heading p{font-size:13px;max-width:24ch;line-height:1.7}.section-heading .plain-action{font-size:12px;padding-top:0;min-height:32px}.scene-scroll{padding-top:85px;padding-bottom:110px}.digital-layout{display:flex;flex-direction:column;min-height:calc(100svh - 188px);gap:0;justify-content:center}.digital-copy{padding:0;width:100%;align-self:auto;order:0}.digital-copy h2{font-size:34px;line-height:1.3}.digital-copy h2 br{display:block}.digital-caption{font-size:21px;margin-top:12px}.digital-helper{display:none}.stage-counter{gap:20px;margin-top:25px;position:relative}.stage-tab{font-size:12px}.digital-visual{width:min(100%,420px);aspect-ratio:1;max-height:47vh;order:1;margin-top:5px}.overview-grid{grid-template-columns:repeat(2,1fr);gap:22px 18px}.overview-card .overview-image{height:clamp(120px,19vh,180px)}.overview-card .card-label{font-size:12px;margin-top:8px}.overview-card .card-label span:last-child{display:none}.news-layout{display:flex;flex-direction:column;gap:38px}.news-feature h3{font-size:25px}.news-row{font-size:14px;padding:16px 0;gap:15px}.news-row span:last-child{font-size:12px}.notices h3{font-size:25px}.notices .news-row{min-height:60px}.museum-grid{grid-template-columns:1fr 1fr;gap:24px 16px}.museum-card figcaption{font-size:13px;margin-top:10px}.museum-card img{aspect-ratio:1.15;object-fit:cover}.poster-grid{grid-template-columns:repeat(2,1fr);gap:20px 18px}.poster-button img{aspect-ratio:.8}.temporary-image{max-height:none;aspect-ratio:.85;object-fit:cover;object-position:center}.temporary-content{display:block;margin-top:20px}.temporary-content p{font-size:15px;line-height:1.8}.temporary-content .plain-action{margin-top:14px}.artifact-grid{grid-template-columns:repeat(2,1fr);gap:24px 16px}.artifact-card p{font-size:13px;margin-top:9px}.footer-main{grid-template-columns:1fr 1fr;gap:35px 25px}.footer-brand{grid-column:1/-1}.footer-brand p{font-size:13px;margin-top:16px}.footer-column h3{font-size:13px;margin-bottom:12px}.footer-column :is(button,a){font-size:14px}.footer-column:last-child{display:none}.footer-bottom{margin-top:45px;display:block;font-size:12px}.footer-bottom button{margin-top:16px;padding:0;font-size:13px}.footer-layout{min-height:0}.footnotes{font-size:12px}.floating-menu{top:17px;font-size:13px}.progress-label{font-size:12px;max-width:100px}.progress-track{display:none}#progress{bottom:17px;gap:16px}.progress-actions{gap:12px}.progress-actions button{width:38px;height:38px}.dialog{width:calc(100% - 24px);max-height:calc(100svh - 24px)}.dialog-head{padding:20px}.dialog-head h2{font-size:24px}.dialog-body{padding:0 20px 26px}.dialog-body p{font-size:14px}.detail-image-shell{padding:12px}.dialog-body .detail-meta{font-size:12px}.education-layout{display:flex;flex-direction:column;gap:20px}.education-image{width:100%}.education-image img{height:35vh}.education-question{font-size:23px}.map-dialog{width:100%;max-height:none}.map-dialog .dialog-head{padding:14px 24px}.map-layout{padding-top:5px}.map-top{display:block}.map-top h2{font-size:32px}.map-top p{font-size:13px}.map-controls{margin-top:18px;gap:24px}.map-visual{aspect-ratio:1.1;margin-top:20px}.map-image{object-fit:contain;object-position:center}.map-bottom{display:block}.map-bottom a{margin-top:16px}.map-status{left:12px;bottom:12px}.search-result{font-size:14px}}
+@media(max-height:680px) and (min-width:621px){.scene-scroll{padding-top:75px;padding-bottom:85px}.section-heading{margin-bottom:20px}.digital-layout{min-height:calc(100svh - 160px)}.digital-visual{max-height:74vh}.digital-copy h2{font-size:44px}.digital-caption{margin-top:15px;font-size:22px}.digital-helper{margin-top:12px}.stage-counter{margin-top:25px}.overview-card .overview-image{height:22vh}.overview-grid{gap:15px 30px}.museum-card img{max-height:24vh;object-fit:cover}.museum-grid{gap:20px}.poster-button img{max-height:30vh;object-fit:contain}.poster-grid{row-gap:20px}.hero-bottom{bottom:32px}.hero-art{height:calc(100% - 90px)}#progress{bottom:15px}.footer-bottom{margin-top:7vh}.map-dialog .dialog-head{padding-top:8px;padding-bottom:8px}.map-visual{max-height:58vh}.map-top{margin-bottom:10px}.map-top h2{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}.scene{transform:none!important}.stage-image{transform:none!important}}
 
 /* The object owns this screen. */
@@ -72,7 +86,6 @@
   margin-bottom:clamp(36px,6svh,78px);
   align-items:center;
 }
-.section-heading h2 {font-size:clamp(36px,3.45vw,56px);letter-spacing:.075em}
 .section-heading .plain-action {font-size:13px;gap:8px;color:var(--muted)}
 .dark-scene .section-heading .plain-action {color:#c5bfb0}
 #overview .overview-grid {
@@ -132,7 +145,6 @@
 @media(max-width:620px) {
   :is(#overview,#news,#museums,#permanent,#temporary,#collection) .scene-scroll {padding:clamp(84px,12svh,116px) clamp(24px,7vw,40px) 94px}
   :is(#overview,#news,#museums,#permanent,#temporary,#collection) .section-heading {margin-bottom:clamp(28px,5.2svh,47px);gap:13px}
-  .section-heading h2 {font-size:clamp(31px,8.55vw,42px)}
   .section-heading .plain-action {font-size:12px;line-height:1.65}
   #overview .overview-grid, #museums .museum-grid, #permanent .poster-grid, #collection .artifact-grid {
     --per-page:1;grid-template-columns:minmax(0,1fr);max-width:100%;gap:0;
@@ -267,7 +279,7 @@
   }
 
   /* Keep the museum label and the home action separate, with a full touch target. */
-  #footer .footer-column button {
+  #footer .footer-column :is(button,a) {
     min-height:44px;
   }
   #footer .footer-bottom {
@@ -313,14 +325,6 @@ body {background:var(--paper);-webkit-font-smoothing:antialiased}
 #progress::before,.on-dark #progress::before {background:linear-gradient(transparent,var(--paper) 64%)}
 .progress-track button.active:after {background:var(--red)}
 #progress button:disabled {opacity:.26}
-:is(#overview,#news,#museums,#permanent,#temporary,#collection) .section-heading h2 {
-  display:flex;align-items:center;gap:clamp(12px,1vw,19px);
-  font-weight:500;letter-spacing:.065em;line-height:1.18;
-}
-:is(#overview,#news,#museums,#permanent,#temporary,#collection) .section-heading h2:before {
-  content:"";display:inline-block;width:3px;height:.75em;
-  background:var(--red);border-radius:60% 0 45% 0;transform:skewY(-12deg)
-}
 .section-heading .plain-action:after,.map-bottom .plain-action:after {background:var(--red)}
 #news .news-tabs button[aria-selected=true]{color:var(--red)}
 #news .news-feature {position:relative;text-align:left}
@@ -350,8 +354,8 @@ body {background:var(--paper);-webkit-font-smoothing:antialiased}
 #footer .footer-brand img {width:clamp(155px,16vw,232px);height:auto}
 #footer .footer-brand p {color:var(--muted);line-height:1.88;margin-top:21px}
 #footer .footer-column h3 {color:var(--red);font:500 clamp(19px,1.6vw,25px)/1.3 var(--serif);letter-spacing:.075em}
-#footer .footer-column button {color:var(--ink);font-size:15px}
-#footer .footer-column button:hover,#footer a:hover {color:var(--red)}
+#footer .footer-column :is(button,a) {color:var(--ink);font-size:15px}
+#footer .footer-column :is(button,a):hover,#footer a:hover {color:var(--red)}
 #footer .footer-bottom {color:var(--muted);border-color:var(--thread)}
 #footer .footer-bottom button {color:var(--red)}
 .dialog,.dialog-head,.dialog-body {background-color:var(--paper);color:var(--ink)}
@@ -415,7 +419,6 @@ body {background:var(--paper);-webkit-font-smoothing:antialiased}
 #visit .visit-scroll{padding:clamp(92px,12.7svh,140px) clamp(38px,7.7vw,156px) 95px}
 #visit .visit-inner{max-width:1400px;margin:0 auto}
 #visit .visit-heading{margin-bottom:clamp(36px,5.5svh,65px)}
-#visit .visit-heading h2{font:400 clamp(38px,3.5vw,57px)/1.3 var(--serif);letter-spacing:.075em}
 #visit .visit-grid{display:grid;grid-template-columns:minmax(280px,.83fr) minmax(0,1.72fr);gap:clamp(46px,6.8vw,108px);align-items:center}
 #visit .visit-info{padding-bottom:8px}
 #visit .visit-hours{display:grid;grid-template-columns:29px 1fr;gap:16px;align-items:start;margin-bottom:25px}
@@ -474,7 +477,7 @@ body {background:var(--paper);-webkit-font-smoothing:antialiased}
   #hero .arrival-service strong{font-size:15px;letter-spacing:0}#hero .arrival-service small{font-size:11px;line-height:1.5;margin-top:3px}
   #hero .arrival-service:nth-child(n+3){display:block;text-align:center}#hero .arrival-service:nth-child(n+3) .arrival-icon{margin:0 auto 4px;width:25px;height:25px}#hero .arrival-service:nth-child(n+3) small{display:none}
   #hero .arrival-service:nth-child(1) .arrival-icon,#hero .arrival-service:nth-child(2) .arrival-icon{width:29px;height:29px}
-  #visit .visit-scroll{padding:90px 26px 88px}#visit .visit-heading{margin-bottom:31px}#visit .visit-heading h2{font-size:34px;letter-spacing:.07em}
+  #visit .visit-scroll{padding:90px 26px 88px}#visit .visit-heading{margin-bottom:31px}
   #visit .visit-grid{grid-template-columns:1fr;gap:31px}#visit .visit-info{padding-bottom:0}
   #visit .visit-hours{gap:13px;margin-bottom:16px}#visit .visit-time{font-size:35px}#visit .visit-day{font-size:12px;margin-top:6px}#visit .visit-holiday{font-size:11px}
   #visit .visit-option{padding:10px 0;gap:13px}#visit .visit-option h3{font-size:18px}#visit .visit-option p{font-size:12px;margin-top:2px}#visit .visit-option a,#visit .visit-option button{font-size:12px;min-height:26px}
@@ -482,7 +485,7 @@ body {background:var(--paper);-webkit-font-smoothing:antialiased}
 }
 @media(max-height:680px) and (min-width:621px){
   #hero .arrival-masthead{min-height:calc(100svh - 100px)}#hero .arrival-copy{padding-top:160px;padding-bottom:35px}#hero .arrival-title{font-size:70px}#hero .arrival-description{margin-top:15px;font-size:14px}#hero .arrival-primary{margin-top:23px;min-height:42px;font-size:15px}#hero .arrival-services{min-height:100px;padding-top:16px;padding-bottom:16px}#hero .arrival-landscape{inset:65px 0 0;height:calc(100% - 65px)}
-  #visit .visit-scroll{padding-top:75px;padding-bottom:75px}#visit .visit-heading{margin-bottom:25px}#visit .visit-heading h2{font-size:36px}#visit .visit-grid{align-items:start}#visit .visit-hall img{height:285px}#visit .visit-building img{height:315px}#visit .visit-building{padding-top:25px}#visit .visit-hours{margin-bottom:15px}#visit .visit-time{font-size:30px}#visit .visit-option{padding:9px 0}#visit .visit-primary{margin-top:15px}
+  #visit .visit-scroll{padding-top:75px;padding-bottom:75px}#visit .visit-heading{margin-bottom:25px}#visit .visit-grid{align-items:start}#visit .visit-hall img{height:285px}#visit .visit-building img{height:315px}#visit .visit-building{padding-top:25px}#visit .visit-hours{margin-bottom:15px}#visit .visit-time{font-size:30px}#visit .visit-option{padding:9px 0}#visit .visit-primary{margin-top:15px}
 }
 @media(min-width:821px){#hero .arrival-landscape{height:auto;aspect-ratio:3;inset:auto 0;top:clamp(95px,calc(50% - 16.666vw + 40px),280px);mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 75%,transparent 100%)}}
 @media(max-width:820px) and (min-width:621px){#hero .arrival-masthead{min-height:calc(100svh - 150px)}#hero .arrival-services{min-height:150px}}
@@ -611,10 +614,10 @@ body:has(> .artifact-inscription:not([hidden])) #digital .artifact-scroll-line{v
 :lang(en) .inscription-cue h2{font-size:clamp(26px,6.5vw,51px);line-height:1.12;letter-spacing:-.025em}
 :lang(en) .inscription-cue p{letter-spacing:0;max-width:32ch;line-height:1.52}
 @media(min-width:540px) and (min-aspect-ratio:6/5){
-  .inscription-cue{max-width:29vw}
-  .inscription-cue[data-cue="cloud"]{left:8.1%;top:51%}
-  .inscription-cue[data-cue="rim"]{left:8.1%;right:auto;top:30%;bottom:auto;text-align:left}
-  .inscription-cue[data-cue="glaze"]{left:auto;right:5.5%;top:26%;width:25vw}
+  .inscription-cue{max-width:29%}
+  .inscription-cue[data-cue="cloud"]{left:var(--flow-gutter,8%);top:clamp(38px,7%,66px)}
+  .inscription-cue[data-cue="rim"]{left:var(--flow-gutter,8%);right:auto;top:30%;bottom:auto;text-align:left}
+  .inscription-cue[data-cue="glaze"]{left:auto;right:var(--flow-gutter,6%);top:26%;width:25%}
   .inscription-cue h2{font-size:clamp(29px,4.15vw,76px)}
   .inscription-cue p{font-size:clamp(13px,1.23vw,21px);max-width:19em}
   :lang(en) .inscription-cue h2{font-size:clamp(25px,3.5vw,65px)}
@@ -625,24 +628,32 @@ body:has(> .artifact-inscription:not([hidden])) #digital .artifact-scroll-line{v
 }
 
 </style>
+
 <script>
 // Coordinates are normalized device coordinates. Match the camera's empty
 // space to the text column, then return to the normal full-vessel view.
-function inscriptionFraming(p, width, height) {
+function inscriptionFraming(p, width, height, motion) {
   const ramp = (a,b) => {
     const t=Math.max(0,Math.min(1,(p-a)/(b-a)));
     return t*t*(3-2*t);
   };
   const amount=1-ramp(.915,1), glaze=ramp(.707,.816);
   const wide=width>=540 && width/height>=1.2;
+  // The rays begin at the centre, the seal in bands and the luohan at its hem.
+  // Bring each starting formation onto the same reading line, then let the
+  // camera settle into the shared full-object framing as the points gather.
+  const first=1-ramp(0,.42);
+  const cloudLift=motion==='figure'?1.12:motion==='radial'?.58:motion==='seal'?.24:0;
   if (wide) {
     const compact=Math.min(1,Math.max(0,(1.6-width/height)/.4));
     const scale=.82-.08*glaze-(.07+.03*glaze)*compact;
-    return {x:(.31-.64*glaze)*amount, y:-.025*amount, scale:1-(1-scale)*amount};
+    return {x:(.31-.64*glaze)*amount, y:-.025*amount+cloudLift*first, scale:1-(1-scale)*amount};
   }
   const rim=ramp(.375,.59)*(1-glaze);
   const square=Math.min(1,Math.max(0,(width/height-.55)/.50));
-  return {x:0,y:(-.14+.32*rim)*amount,scale:1-(.035+.24*square+.055*glaze)*amount};
+  // Portrait layouts reserve the upper caption band before the first points.
+  const portraitLift=cloudLift*Math.min(1,width/height)*.72;
+  return {x:0,y:(-.14+.32*rim)*amount+portraitLift*first,scale:1-(.035+.24*square+.055*glaze)*amount};
 }
 
 ;(function(global){
@@ -668,7 +679,8 @@ function mountInscriptionDust(canvas){
  function sample(cue){
   const element=cue.element;if(!element||!element.isConnected)return null;
   const rect=element.getBoundingClientRect(),style=getComputedStyle(element),padding=3;
-  const left=rect.left-bounds.left-padding,top=rect.top-bounds.top-padding;
+  const currentBounds=canvas.getBoundingClientRect();
+  const left=rect.left-currentBounds.left-padding,top=rect.top-currentBounds.top-padding;
   const sw=Math.ceil(rect.width+padding*2),sh=Math.ceil(rect.height+padding*2);
   if(sw<2||sh<2||sw>4096||sh>2048)return null;
   const mask=document.createElement('canvas');mask.width=sw;mask.height=sh;
@@ -882,7 +894,7 @@ html:not(.alternate-edition) #news .notices{align-self:start;padding-top:clamp(0
  html:not(.alternate-edition) #news .notices{padding-top:0;align-self:stretch}
  #visit .visit-option :is(a,button){min-height:44px}
  #footer .footer-column:last-child{display:block;grid-column:1/-1}
- #footer .footer-column:last-child button{display:inline-flex;align-items:center;margin-inline-end:24px}
+ #footer .footer-column:last-child :is(button,a){display:inline-flex;align-items:center;margin-inline-end:24px}
 }
 
 </style>
@@ -933,7 +945,6 @@ html:not(.alternate-edition) #news .notices{align-self:start;padding-top:clamp(0
   display:grid;grid-template-columns:auto minmax(0,1fr) auto;
   align-items:center;column-gap:40px;row-gap:24px;margin:0 0 40px;
 }
-#collection .section-heading h2{font-size:clamp(32px,2.8vw,48px);line-height:1.3;white-space:nowrap}
 #collection .collection-filters{justify-self:center;display:flex;flex-wrap:wrap;gap:8px 24px;min-width:0}
 #collection .collection-filters button{min-height:40px;font-size:14px;line-height:1.5}
 #collection .section-heading>.plain-action{justify-self:end;white-space:nowrap}
@@ -990,7 +1001,6 @@ html:not(.alternate-edition) #news .notices{align-self:start;padding-top:clamp(0
 @media(max-width:599px){
   #collection .scene-scroll,.alternate-edition #collection .scene-scroll{padding:80px 24px 88px}
   #collection .section-heading,.alternate-edition #collection .section-heading{margin-bottom:24px;gap:12px 16px}
-  #collection .section-heading h2{font-size:32px;letter-spacing:.04em}
   #collection .section-heading>.plain-action{font-size:12px;white-space:normal;max-width:11ch;text-align:right}
   #collection .collection-filters{gap:4px 20px}
   #collection .collection-filters button{min-height:36px;font-size:13px}
@@ -1001,7 +1011,6 @@ html:not(.alternate-edition) #news .notices{align-self:start;padding-top:clamp(0
 @media(max-width:359px){
   #collection .scene-scroll,.alternate-edition #collection .scene-scroll{padding-inline:20px}
   #collection #artifact-grid{column-gap:16px}
-  #collection .section-heading h2{font-size:28px}
   #collection .collection-filters{gap:4px 16px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -1165,7 +1174,7 @@ html:not(.alternate-edition) #news .notices{align-self:start;padding-top:clamp(0
 <style id="museum-paper-edition">
 /* The same paper, ink and blind impressions appear at different scales across the site. */
 :root{
-  --folio-paper:url("assets/9c24adb29b5cea0a.png");--folio-relief:url("assets/f7ba8681c6e9f005.webp");
+  --folio-paper:url("assets/images/paper.png");--folio-relief:url("assets/images/paper-relief.webp");
   --folio-ink:#493c31;--folio-edge:#d2c8b6;--folio-wash:#e9e2d3;--folio-linen:#fbf8f0;
   --folio-mark:#8c4136;--folio-quiet:#6c6256;--folio-coat:rgba(255,255,255,.44);
 }
@@ -1205,7 +1214,6 @@ html:not(.alternate-edition) #hero .arrival-primary::after, #visit .visit-info .
   transition:translate .2s ease;
 }
 html:not(.alternate-edition) #hero .arrival-primary:hover::after,#visit .visit-info .visit-primary:hover::after{translate:2px 0}
-:is(#overview,#news,#museums,#permanent,#temporary,#collection) .section-heading h2{font-kerning:normal}
 #visit .visit-photo figcaption,#temporary .pdf-photo-credit{
   display:flex;align-items:center;gap:9px;letter-spacing:.075em;color:var(--folio-quiet);
 }
@@ -1290,40 +1298,133 @@ html:not(.alternate-edition) #hero .arrival-primary:hover::after,#visit .visit-i
 }
 
 </style>
+<link rel="stylesheet" href="assets/entry.css">
+<script src="assets/js/site-articles.js"></script>
+<script src="assets/collection-records.js"></script>
+<script src="assets/collections/models/index.js"></script>
+<script src="assets/collections/catalog.js"></script>
+<script src="assets/js/stage-exhibits.js"></script>
+<link rel="stylesheet" href="assets/museum-type.css">
+<link rel="stylesheet" href="assets/collections/gallery.css">
+<link rel="stylesheet" href="assets/folios/folios.css">
+<link rel="stylesheet" href="assets/gallery-cards.css">
+<link rel="stylesheet" href="assets/navigation.css">
+<link rel="stylesheet" href="assets/home-flow.css">
+<link rel="stylesheet" href="assets/digital-scroll.css">
+<link rel="stylesheet" href="assets/digital-landing.css">
+<link rel="stylesheet" href="assets/scroll-motion.css">
+<script defer src="assets/js/site-directory.js"></script>
+<script defer src="assets/js/navigation.js"></script>
 </head>
 <body>
-<header id="header"><button class="logo-button" data-go="hero" aria-label="返回首页"><img class="logo" src="assets/cfab20948bef02db.webp" data-asset="lushan-mark" alt="庐山博物馆 Lushan Museum"></button><nav class="desktop-nav" aria-label="主要导航"><button data-go="hero" class="active" data-zh="首页" data-en="Home">首页</button><button data-open="map" data-zh="庐博概况" data-en="About">庐博概况</button><button data-go="permanent" data-zh="展览典藏" data-en="Exhibitions">展览典藏</button><button data-go="news" data-zh="资讯学术" data-en="News">资讯学术</button><button data-open="education" data-zh="教育文创" data-en="Learning">教育文创</button><button data-go="visit" data-zh="参观服务" data-en="Visit">参观服务</button></nav><div class="header-tools"><button class="language active" data-lang="zh" aria-label="中文">中</button><button class="language" data-lang="en" aria-label="English">EN</button><button data-open="search" aria-label="搜索"><svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="5.7"/><path d="m12.3 12.3 5 5"/></svg></button><a class="reserve" href="https://www.lushanmuseum.cn/service.asp?id=517" target="_blank" rel="noopener" data-zh="预约参观" data-en="Reservations">预约参观</a></div><button class="mobile-menu" data-open="menu" data-zh="菜单" data-en="Menu">菜单</button></header>
-<button class="floating-menu" id="floating-menu" data-open="menu"><span data-zh="菜单" data-en="Menu">菜单</span><span class="lines" aria-hidden="true"></span></button>
+<header id="header"><a class="logo-button" href="index.html" aria-label="返回首页"><img class="logo" src="assets/images/lushan-mark.webp" alt="庐山博物馆 Lushan Museum"></a><nav class="desktop-nav" aria-label="主要导航"><div class="nav-group"><a href="index.html">首页</a></div><div class="nav-group"><a href="pages.html?view=about">庐博概况</a></div><div class="nav-group"><a href="pages.html?view=exhibitions">展览典藏</a></div><div class="nav-group"><a href="pages.html?view=news">资讯学术</a></div><div class="nav-group"><a href="pages.html?view=education">教育文创</a></div><div class="nav-group"><a href="pages.html?view=visit">参观服务</a></div></nav><div class="header-tools"><button class="language active" data-lang="zh" aria-label="中文">中</button><button class="language" data-lang="en" aria-label="English">EN</button><a class="home-search" href="pages.html?view=search" aria-label="搜索"><svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="5.7"/><path d="m12.3 12.3 5 5"/></svg></a><a class="reserve" href="https://www.lushanmuseum.cn/service.asp?id=517" target="_blank" rel="noopener" data-zh="预约参观" data-en="Reservations">预约参观</a></div><button class="mobile-menu" data-open="menu" data-zh="菜单" data-en="Menu">菜单</button></header>
+
 <main id="viewport" aria-label="庐山博物馆首页">
-<section class="scene arrival-hero active" id="hero" data-title="首页" aria-label="庐山博物馆首页" aria-hidden="false">
-  <div class="scene-scroll arrival-scroll" tabindex="0">
-    <div class="arrival-masthead">
-      <img class="arrival-landscape" fetchpriority="high" src="assets/5ac1a0870042f5c5.webp" data-asset="lushan-handscroll" alt="青绿山峦、松枝与瀑布相映的庐山山水长卷">
-      <img class="arrival-pine" src="assets/541dd9c9622773e1.webp" data-asset="lushan-pine" alt="" aria-hidden="true">
-      <div class="arrival-copy">
-        <div class="arrival-title-row"><h1 class="arrival-title">庐山有藏</h1><span class="arrival-seal" aria-hidden="true">庐山</span></div>
-        <p class="arrival-description">山水文脉 · 历史遗珍 · 人文庐山</p>
-        <a class="arrival-primary" data-visit-link="reservation" href="https://www.lushanmuseum.cn/service.asp?id=517" target="_blank" rel="noopener noreferrer">预约参观</a>
+<section class="scene arrival-hero" id="hero" data-title="首页" aria-label="庐山博物馆首页">
+  <div class="scene-scroll arrival-scroll">
+    <section class="museum-folios" aria-label="馆藏主题海报" data-page="porcelain">
+      <div class="folio-field">
+        <div class="folio-text">
+          <p class="folio-kicker">庐山博物馆藏　 /　瓷器</p><h1 class="folio-title">青花入画</h1><p class="folio-english" lang="en">Studies in Blue and White</p>
+          <p class="folio-caption">循着钴蓝的笔触，看狮纹与人物如何绕瓶成画。</p>
+          <button class="folio-read" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.5c3-.8 6-.5 9 1.4 3-1.9 6-2.2 9-1.4v13c-3-.8-6-.5-9 1.4-3-1.9-6-2.2-9-1.4z M12 7v13"/></svg><span data-zh="阅览本组藏品" data-en="View the objects">阅览本组藏品</span></button>
+        </div>
+        <div class="folio-stage">
+          <script>
+          // Install the entrance before the parser inserts either photograph.
+          // A later carousel script can switch editions without replaying this first view.
+          ((stage) => {
+            const preference = matchMedia('(prefers-reduced-motion: reduce)');
+            const entries = new Set();
+
+            function enter(image) {
+              if (preference.matches || !image.animate) return;
+              const frame = stage.parentElement.getBoundingClientRect();
+              const box = image.getBoundingClientRect();
+              const right = image.classList.contains('folio-near');
+              const offset = right ? frame.right - box.left + 2 : frame.left - box.right - 2;
+              const animation = image.animate([{translate: offset + 'px 0'}, {translate: '0px 0'}], {
+                duration: 1460, delay: right ? 75 : 0, easing: 'cubic-bezier(.20,.64,.22,1)', fill: 'backwards'
+              });
+              animation.pause();
+              entries.add(animation);
+              Promise.resolve(image.decode?.()).catch(() => {}).then(() => {
+                if (entries.has(animation)) animation.play();
+              });
+              animation.finished.then(() => entries.delete(animation), () => entries.delete(animation));
+            }
+            function cancel() {
+              for (const animation of entries) animation.cancel();
+              entries.clear();
+            }
+            stage.pairEntrance = {play() { stage.querySelectorAll('img').forEach(enter); }, cancel};
+            preference.addEventListener('change', () => { if (preference.matches) cancel(); });
+            const initialImages = new MutationObserver(changes => {
+              for (const change of changes) {
+                for (const node of change.addedNodes) {
+                  if (node.tagName === 'IMG') enter(node);
+                }
+              }
+              if (stage.querySelectorAll('img').length === 2) initialImages.disconnect();
+            });
+            initialImages.observe(stage, {childList: true});
+          })(document.currentScript.parentElement);
+          </script>
+          <img class="folio-far" src="assets/folios/0182.webp" width="573" height="1250" decoding="async" fetchpriority="high" alt="青花和合二仙纹胆瓶">
+          <img class="folio-near" src="assets/folios/0181.webp" width="701" height="1250" decoding="async" fetchpriority="high" alt="青花狮纹瓶">
+        </div>
+        <div class="folio-pair-names" aria-hidden="true">
+          <span data-zh="清 · 青花和合二仙纹胆瓶" data-en="Qing · Hehe Immortals vase">清 · 青花和合二仙纹胆瓶</span>
+          <span data-zh="民国 · 青花狮纹瓶" data-en="Republican period · Lion vase">民国 · 青花狮纹瓶</span>
+        </div>
       </div>
+      <div class="folio-rail">
+        <div class="folio-tabs" role="group" aria-label="切换海报">
+          <button type="button" data-zh="青花瓷器" data-en="Porcelain">青花瓷器</button><button type="button" data-zh="水墨册页" data-en="Ink painting">水墨册页</button><button type="button" data-zh="铜炉器形" data-en="Bronze">铜炉器形</button>
+        </div>
+        <div class="folio-turns" role="group" aria-label="海报播放控制">
+          <span class="folio-pagination" aria-hidden="true"><b>01</b> / 03</span>
+          <button type="button" class="folio-turn" data-folio-step="-1" aria-label="上一幅海报"><span aria-hidden="true">←</span></button>
+          <button type="button" class="folio-turn folio-play" data-folio-play aria-label="暂停轮播"><span aria-hidden="true"></span></button>
+          <button type="button" class="folio-turn" data-folio-step="1" aria-label="下一幅海报"><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+    <div class="arrival-masthead">
+      <picture><source media="(max-width:820px)" srcset="assets/images/lushan-handscroll.webp"><img class="arrival-landscape" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" fetchpriority="high" alt="青绿山峦、松枝与瀑布相映的庐山山水长卷"></picture>
+
+      <div class="arrival-copy">
+        <div class="arrival-title-row"><h1 class="arrival-title" data-zh="庐山有藏" data-en="Lushan Museum">庐山有藏</h1><span class="arrival-seal" aria-hidden="true">庐山</span></div>
+        <p class="arrival-description" data-zh="山水文脉 · 历史遗珍 · 人文庐山" data-en="Art, history and the landscape of Lushan">山水文脉 · 历史遗珍 · 人文庐山</p>
+        <div class="arrival-links">
+          <a href="pages.html?view=collection" class="arrival-primary" data-zh="浏览馆藏" data-en="Explore objects">浏览馆藏</a>
+          <a href="pages.html?view=visit" class="arrival-secondary"><span data-zh="计划参观" data-en="Plan a visit">计划参观</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <button class="folio-feature" data-feature="scroll">
+        <img src="assets/images/hero-art.webp" loading="lazy" alt="">
+        <span><small data-zh="馆藏书画" data-en="Painting">馆藏书画</small><strong data-zh="五百罗汉图" data-en="Five Hundred Arhats">五百罗汉图</strong></span><i aria-hidden="true">→</i>
+      </button>
     </div>
-    <nav class="arrival-services" aria-label="参观服务">
-      <a class="arrival-service" data-visit-link="reservation" href="https://www.lushanmuseum.cn/service.asp?id=517" target="_blank" rel="noopener noreferrer"><span class="arrival-icon" data-arrival-icon="ticket" aria-hidden="true"></span><span class="arrival-service-copy"><strong>预约参观</strong><small>官方参观预约</small></span></a>
-      <button class="arrival-service" data-go="visit"><span class="arrival-icon" data-arrival-icon="clock" aria-hidden="true"></span><span class="arrival-service-copy"><strong>开放时间</strong><small data-visit-value="hours">09:00–17:00</small></span></button>
-      <button class="arrival-service" data-open="map"><span class="arrival-icon" data-arrival-icon="map" aria-hidden="true"></span><span class="arrival-service-copy"><strong>交通指引</strong><small data-visit-value="address">中八路6号</small></span></button>
-      <a class="arrival-service" data-visit-link="notice" href="https://lushanmuseum.cn/service.asp?id=101" target="_blank" rel="noopener noreferrer"><span class="arrival-icon" data-arrival-icon="book" aria-hidden="true"></span><span class="arrival-service-copy"><strong>参观须知</strong><small>入馆须知与服务</small></span></a>
-      <a class="arrival-service" data-visit-link="phone" href="tel:07928281331"><span class="arrival-icon" data-arrival-icon="phone" aria-hidden="true"></span><span class="arrival-service-copy"><strong>咨询服务</strong><small data-visit-value="phone">0792-8281331</small></span></a>
+    <nav class="arrival-services" aria-labelledby="arrival-service-heading">
+      <span id="arrival-service-heading" hidden data-zh="参观服务" data-en="Visitor services">参观服务</span>
+      <a class="arrival-service" data-visit-link="reservation" href="https://www.lushanmuseum.cn/service.asp?id=517" target="_blank" rel="noopener noreferrer"><span class="arrival-icon" data-arrival-icon="ticket" aria-hidden="true"></span><span class="arrival-service-copy"><strong data-zh="预约参观" data-en="Book">预约参观</strong><small data-zh="官方参观预约" data-en="Official museum reservations">官方参观预约</small></span></a>
+      <a href="pages.html?view=visit" class="arrival-service"><span class="arrival-icon" data-arrival-icon="clock" aria-hidden="true"></span><span class="arrival-service-copy"><strong data-zh="开放时间" data-en="Hours">开放时间</strong><small data-visit-value="hours">09:00–17:00</small></span></a>
+      <a href="pages.html?view=arrival" class="arrival-service"><span class="arrival-icon" data-arrival-icon="map" aria-hidden="true"></span><span class="arrival-service-copy"><strong data-zh="交通指引" data-en="Directions">交通指引</strong><small data-visit-value="address" lang="zh-CN">中八路6号</small></span></a>
+      <a class="arrival-service" href="pages.html?view=visitor-info"><span class="arrival-icon" data-arrival-icon="book" aria-hidden="true"></span><span class="arrival-service-copy"><strong data-zh="参观须知" data-en="Guide">参观须知</strong><small data-zh="入馆须知与服务" data-en="Admission information and visitor services">入馆须知与服务</small></span></a>
+      <a class="arrival-service" data-visit-link="phone" aria-labelledby="arrival-contact-label arrival-contact-number" href="tel:07928281331"><span class="arrival-icon" data-arrival-icon="phone" aria-hidden="true"></span><span class="arrival-service-copy"><strong id="arrival-contact-label" data-zh="咨询服务" data-en="Contact">咨询服务</strong><small id="arrival-contact-number" data-visit-value="phone">0792-8281331</small></span></a>
     </nav>
   </div>
 </section>
-<section class="scene visit-scene" id="visit" data-title="参观服务" aria-label="参观服务" aria-hidden="true" inert>
-  <div class="scene-scroll visit-scroll" tabindex="0"><div class="visit-inner">
-    <div class="visit-heading"><h2>参观服务</h2></div>
+<section class="scene visit-scene" id="visit" data-title="参观服务" aria-label="参观服务">
+  <div class="scene-scroll visit-scroll"><div class="visit-inner">
+    <div class="visit-heading"><h2 data-zh="参观服务" data-en="Visitor information">参观服务</h2></div>
     <div class="visit-grid">
       <div class="visit-info">
         <div class="visit-hours"><span class="arrival-icon" data-arrival-icon="clock" aria-hidden="true"></span><div><p class="visit-eyebrow">开放时间</p><strong class="visit-time" data-visit-value="hours">09:00–17:00</strong><p class="visit-day" data-visit-value="days">周二至周日开放，周一闭馆</p><p class="visit-holiday" data-visit-value="holiday">节假日安排以馆方公告为准</p></div></div>
         <div class="visit-option"><span class="arrival-icon" data-arrival-icon="ticket" aria-hidden="true"></span><div><h3>门票预约</h3><p>个人参观与预约安排</p><a data-visit-link="reservation" href="https://www.lushanmuseum.cn/service.asp?id=517" target="_blank" rel="noopener noreferrer">前往官方预约</a></div></div>
         <div class="visit-option"><span class="arrival-icon" data-arrival-icon="people" aria-hidden="true"></span><div><h3>团体参观</h3><p data-visit-value="groupText">团体接待与讲解咨询</p><a data-visit-link="phone" href="tel:07928281331" data-visit-value="phone">0792-8281331</a></div></div>
-        <div class="visit-option"><span class="arrival-icon" data-arrival-icon="map" aria-hidden="true"></span><div><h3>来馆交通</h3><p>庐山博物馆 · <span data-visit-value="address">中八路6号</span></p><button data-open="map">查看地图与到馆位置</button></div></div>
+        <div class="visit-option"><span class="arrival-icon" data-arrival-icon="map" aria-hidden="true"></span><div><h3>来馆交通</h3><p>庐山博物馆 · <span data-visit-value="address">中八路6号</span></p><div class="visit-map-actions"><a id="visit-directions" target="_blank" rel="noopener noreferrer" data-zh="高德地图查找馆址 ↗" data-en="Find the museum in Amap ↗">高德地图查找馆址 ↗</a><a href="pages.html?view=map" data-zh="浏览馆区地图" data-en="Explore the museum map">浏览馆区地图</a></div></div></div>
         <a class="visit-primary" data-visit-link="reservation" href="https://www.lushanmuseum.cn/service.asp?id=517" target="_blank" rel="noopener noreferrer">预约参观</a>
       </div>
       <div class="visit-images">
@@ -1333,17 +1434,55 @@ html:not(.alternate-edition) #hero .arrival-primary:hover::after,#visit .visit-i
     </div>
   </div></div>
 </section>
-<section class="scene" id="digital" data-title="数字文物" aria-label="数字文物" aria-hidden="true" inert><div class="lushan-scenery" aria-hidden="true"><img class="lushan-scenery__mountains" data-asset="lushan-handscroll" alt="" draggable="false" decoding="async"></div><canvas id="artifact-canvas" class="artifact-stage-canvas" role="img" aria-label="数字文物" tabindex="0"></canvas><div class="artifact-scroll-line" aria-hidden="true"><i></i></div></section>
-<section class="scene" id="overview" data-title="数字馆藏" aria-label="数字馆藏总览" aria-hidden="true" inert><div class="lushan-scenery" aria-hidden="true"><img class="lushan-scenery__mountains" data-asset="lushan-handscroll" alt="" draggable="false" decoding="async"></div><div class="scene-scroll" tabindex="0"><div class="scene-inner"><div class="section-heading"><div><h2 data-zh="数字馆藏" data-en="Digital collection">数字馆藏</h2><p data-zh="由一件，走近更多珍藏。" data-en="One object opens a larger collection.">由一件，走近更多珍藏。</p></div><button class="plain-action" data-go="collection" data-zh="浏览馆藏" data-en="Explore collections">浏览馆藏</button></div><div class="overview-grid" id="overview-grid"></div></div></div></section>
-<section class="scene" id="news" data-title="最新资讯" aria-label="最新资讯及通知公告" aria-hidden="true" inert><div class="lushan-news-margin" aria-hidden="true"><img src="assets/541dd9c9622773e1.webp" data-asset="lushan-pine" alt="" draggable="false" decoding="async"></div><div class="scene-scroll" tabindex="0"><div class="scene-inner"><div class="section-heading"><div><h2 data-zh="最新资讯" data-en="Latest news">最新资讯</h2><p data-zh="馆内动态与通知公告" data-en="Museum updates and notices">馆内动态与通知公告</p></div></div><div class="news-layout"><div class="reveal-item"><a class="news-feature feature-story" href="https://www.jjxw.cn/article/2026/10/01/800900.html" target="_blank" rel="noopener"><img data-asset="hero-art" alt="许从龙《五百罗汉图》画卷中的人物与山石"><div class="feature-story-caption"><div><h3>随《五百罗汉图》走进庐山</h3><p>九江市融媒体中心 · 2026.10.01</p></div><span aria-hidden="true">↗</span></div></a><div class="news-list" id="news-list"></div></div><div class="notices reveal-item" style="--delay:110ms"><h3 data-zh="通知公告" data-en="Notices">通知公告</h3><div id="notice-list"></div></div></div></div></div></section>
-<section class="scene" id="museums" data-title="馆群导览" aria-label="馆群导览" aria-hidden="true" inert><div class="scene-scroll" tabindex="0"><div class="scene-inner"><div class="section-heading"><div><h2 data-zh="馆群导览" data-en="Explore the museums">馆群导览</h2><p data-zh="循着建筑，走近庐山。" data-en="Discover Lushan through its places.">循着建筑，走近庐山。</p></div><button class="plain-action" data-open="map" data-zh="查看地图" data-en="Open map">查看地图</button></div><div class="museum-grid" id="museum-grid"></div></div></div></section>
-<section class="scene" id="permanent" data-title="常设展览" aria-label="常设展览" aria-hidden="true" inert><div class="scene-scroll" tabindex="0"><div class="scene-inner"><div class="section-heading"><div><h2 data-zh="常设展览" data-en="Permanent exhibitions">常设展览</h2><p data-zh="山水与人文，在展厅里相遇。" data-en="Landscape and culture, in the galleries.">山水与人文，在展厅里相遇。</p></div></div><div class="poster-grid" id="poster-grid"></div></div></div></section>
-<section class="scene" id="temporary" data-title="临时展览" aria-label="临时展览" aria-hidden="true" inert><div class="scene-scroll" tabindex="0"><div class="scene-inner"><div class="section-heading"><div><h2 data-zh="临时展览" data-en="Temporary exhibitions">临时展览</h2><p data-zh="临展空间" data-en="Temporary exhibition space">临展空间</p></div></div><button class="news-feature reveal-item" data-detail="temporary-exhibition" aria-label="查看临展空间图片"><img class="temporary-image" data-asset="temporary-exhibition" alt="庐山博物馆临展空间设计效果图，中央展柜与两侧陈列"></button><div class="temporary-content"><p data-zh="在光与空间之间，发现下一段故事。" data-en="Discover another story through light and space.">在光与空间之间，发现下一段故事。</p><button class="plain-action" data-detail="temporary-exhibition" data-zh="查看展览图片" data-en="View exhibition image">查看展览图片</button></div></div></div></section>
-<section class="scene" id="collection" data-title="馆藏文物" aria-label="馆藏文物" aria-hidden="true" inert><div class="scene-scroll" tabindex="0"><div class="scene-inner"><div class="section-heading"><div><h2 data-zh="馆藏文物" data-en="Collection">馆藏文物</h2><p data-zh="一器一物，细处可观。" data-en="Look closely, one object at a time.">一器一物，细处可观。</p></div><button class="plain-action" data-go="digital" data-zh="数字探索" data-en="Digital exploration">数字探索</button></div><div class="artifact-grid" id="artifact-grid"></div></div></div></section>
-<section class="scene footer-scene" id="footer" data-title="网站导航" aria-label="网站导航" aria-hidden="true" inert><img class="footer-landscape" data-asset="lushan-handscroll" alt="" aria-hidden="true"><div class="scene-scroll" tabindex="0"><div class="scene-inner footer-layout"><div class="footer-main"><div class="footer-brand"><img src="assets/cfab20948bef02db.webp" data-asset="lushan-mark" alt="庐山博物馆"><p>馆址：庐山中八路6号<br><a class="plain-action" id="footer-map-link" target="_blank" rel="noopener noreferrer">在地图中查看</a></p></div><div class="footer-column"><h3>社会服务</h3><button data-open="service">参观信息</button><button data-open="map">地图导览</button><button data-go="news">通知公告</button></div><div class="footer-column"><h3>展览典藏</h3><button data-go="permanent">常设展览</button><button data-go="temporary">临时展览</button><button data-go="collection">馆藏文物</button><button data-go="digital">数字文物</button></div><div class="footer-column"><h3>庐博概况</h3><button data-go="museums">馆群导览</button><button data-open="education">文物观察</button><button data-go="hero">返回首页</button></div></div><div class="footer-bottom"><span>庐山博物馆</span><button data-go="hero">回到首页</button></div></div></div></section>
+<section class="scene" id="digital" data-title="数字文物" aria-label="数字文物">
+  <div class="lushan-scenery" aria-hidden="true"><img class="lushan-scenery__mountains" data-asset="lushan-handscroll" alt="" draggable="false" decoding="async"></div>
+  <div class="artifact-presentation">
+    <div class="artifact-preview-frames" aria-hidden="true">
+      <img width="380" height="380" alt="" decoding="async" data-stage-frame>
+      <img width="400" height="400" alt="" decoding="async" data-stage-frame>
+      <img width="520" height="520" alt="" decoding="async" data-stage-frame>
+      <img width="640" height="640" alt="" decoding="async" data-stage-frame>
+      <noscript><img width="640" height="640" src="assets/digital/glaze.webp" alt=""></noscript>
+    </div>
+    <canvas id="artifact-canvas" class="artifact-stage-canvas" role="img" aria-label="数字文物的三维重建" tabindex="0"></canvas>
+    <div class="artifact-actions" role="group" aria-label="数字文物导览">
+      <button type="button" data-artifact-finish data-zh="直接看成器" data-en="See completed object">直接看成器</button>
+      <a id="stage-model-link" href="model.html?id=stage-3" data-zh="独立查看模型 ↗" data-en="Open 3D model ↗">独立查看模型 ↗</a>
+      <a href="#overview" data-go="overview" data-zh="数字馆藏 ↓" data-en="Digital collection ↓">数字馆藏 ↓</a>
+    </div>
+    <button type="button" class="object-lens" aria-pressed="false" hidden><span>查看特写</span></button>
+  </div>
+</section>
+<section class="scene" id="overview" data-title="数字馆藏" aria-label="数字馆藏总览"><div class="lushan-scenery" aria-hidden="true"><img class="lushan-scenery__mountains" data-asset="lushan-handscroll" alt="" draggable="false" decoding="async"></div><div class="scene-scroll"><div class="scene-inner"><div class="section-heading"><div><h2 data-zh="数字馆藏" data-en="Digital collection">数字馆藏</h2><p data-zh="由一件，走近更多珍藏。" data-en="One object opens a larger collection.">由一件，走近更多珍藏。</p></div><a href="pages.html?view=collection" class="plain-action" data-zh="浏览馆藏" data-en="Explore collections">浏览馆藏</a></div><h3 class="digital-subheading" data-zh="三维模型" data-en="3D models">三维模型</h3>
+<div class="overview-grid" id="overview-grid"></div>
+<section class="scan-catalog" aria-labelledby="scan-catalog-title">
+  <h3 class="digital-subheading" id="scan-catalog-title" data-zh="高清图录" data-en="Image catalog">高清图录</h3>
+  <div id="scan-gallery"></div>
+</section></div></div></section>
+<section class="scene" id="news" data-title="最新资讯" aria-label="最新资讯及通知公告"><div class="lushan-news-margin" aria-hidden="true"><img data-asset="lushan-pine" alt="" draggable="false" decoding="async"></div><div class="scene-scroll"><div class="scene-inner"><div class="section-heading"><div><h2 data-zh="最新资讯" data-en="Latest news">最新资讯</h2><p data-zh="馆内动态与通知公告" data-en="Museum updates and notices">馆内动态与通知公告</p></div></div><div class="news-layout"><div class="reveal-item"><a class="news-feature feature-story" href="https://www.jjxw.cn/article/2026/10/01/800900.html" target="_blank" rel="noopener"><img data-asset="hero-art" alt="许从龙《五百罗汉图》画卷中的人物与山石"><div class="feature-story-caption"><div><h3>随《五百罗汉图》走进庐山</h3><p>九江市融媒体中心 · 2026.10.01</p></div><span aria-hidden="true">↗</span></div></a><div class="news-list" id="news-list"></div></div><div class="notices reveal-item" style="--delay:110ms"><h3 data-zh="通知公告" data-en="Notices">通知公告</h3><div id="notice-list"></div></div></div></div></div></section>
+<section class="scene" id="museums" data-title="馆群导览" aria-label="馆群导览"><div class="scene-scroll"><div class="scene-inner"><div class="section-heading"><div><h2 data-zh="馆群导览" data-en="Explore the museums">馆群导览</h2><p data-zh="循着建筑，走近庐山。" data-en="Discover Lushan through its places.">循着建筑，走近庐山。</p></div><a href="pages.html?view=map" class="plain-action" data-zh="查看地图" data-en="Open map">查看地图</a></div><div class="museum-grid" id="museum-grid"></div></div></div></section>
+<section class="scene" id="permanent" data-title="常设展览" aria-label="常设展览"><div class="scene-scroll"><div class="scene-inner"><div class="section-heading"><div><h2 data-zh="常设展览" data-en="Permanent exhibitions">常设展览</h2><p data-zh="山水与人文，在展厅里相遇。" data-en="Landscape and culture, in the galleries.">山水与人文，在展厅里相遇。</p></div></div><div class="poster-grid" id="poster-grid"></div></div></div></section>
+<section class="scene" id="temporary" data-title="临时展览" aria-label="临时展览"><div class="scene-scroll"><div class="scene-inner"><div class="section-heading"><div><h2 data-zh="临时展览" data-en="Temporary exhibitions">临时展览</h2><p data-zh="临展空间" data-en="Temporary exhibition space">临展空间</p></div></div><button class="news-feature reveal-item" data-detail="temporary-exhibition" aria-label="查看临展空间图片"><img class="temporary-image" data-asset="temporary-exhibition" alt="庐山博物馆临展空间设计效果图，中央展柜与两侧陈列"></button><div class="temporary-content"><p data-zh="在光与空间之间，发现下一段故事。" data-en="Discover another story through light and space.">在光与空间之间，发现下一段故事。</p><button class="plain-action" data-detail="temporary-exhibition" data-zh="查看展览图片" data-en="View exhibition image">查看展览图片</button></div></div></div></section>
+<section class="scene" id="collection" data-title="馆藏文物" aria-label="馆藏文物"><div class="scene-scroll"><div class="scene-inner"><div class="section-heading"><div><h2 data-zh="馆藏文物" data-en="Collection">馆藏文物</h2><p data-zh="一器一物，细处可观。" data-en="Look closely, one object at a time.">一器一物，细处可观。</p></div><a href="pages.html?view=digital" class="plain-action" data-zh="数字馆藏" data-en="Digital collection">数字馆藏</a></div><div class="artifact-grid" id="artifact-grid"></div></div></div></section>
+<section class="scene about-scene" id="about" data-title="庐博概况" aria-label="庐博概况">
+  <div class="scene-scroll"><div class="scene-inner">
+    <header class="section-heading"><div><h2 data-zh="庐博概况" data-en="About the museum">庐博概况</h2></div></header>
+    <div class="about-layout">
+      <figure class="about-photo"><img data-asset="visit-hall" alt="庐山博物馆序厅"><figcaption data-zh="庐山博物馆 · 序厅实景" data-en="Lushan Museum · Entrance gallery">庐山博物馆 · 序厅实景</figcaption></figure>
+      <section class="about-venues" aria-labelledby="about-venues-title">
+        <h3 id="about-venues-title" data-zh="馆区导览" data-en="Museum guide">馆区导览</h3>
+        <p data-zh="从中八路的新馆出发，了解庐山各处的展厅、纪念室与历史建筑。" data-en="Discover the main museum on Zhongba Road and find galleries, memorial rooms and historic buildings across Lushan.">从中八路的新馆出发，了解庐山各处的展厅、纪念室与历史建筑。</p>
+        <a href="pages.html?view=map"><span data-zh="进入馆区地图" data-en="Explore the museum map">进入馆区地图</span><span aria-hidden="true">→</span></a>
+        <a href="pages.html?view=venues"><span data-zh="查看馆群与分馆" data-en="Browse museum venues">查看馆群与分馆</span><span aria-hidden="true">→</span></a>
+        <a href="pages.html?view=visit"><span data-zh="开放时间与交通" data-en="Hours and directions">开放时间与交通</span><span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </div></div>
+</section>
+<section class="scene footer-scene" id="footer" data-title="网站导航" aria-label="网站导航"><img class="footer-landscape" data-asset="lushan-handscroll" alt="" aria-hidden="true"><div class="scene-scroll"><div class="scene-inner footer-layout"><div class="footer-main"><div class="footer-brand"><img data-asset="lushan-mark" alt="庐山博物馆"><p>馆址：庐山中八路6号<br><a class="plain-action" id="footer-map-link" target="_blank" rel="noopener noreferrer">在地图中查看</a></p></div><div class="footer-column"><h3>社会服务</h3><a href="pages.html?view=visitor-info">参观信息</a><a href="pages.html?view=map">地图导览</a><a href="pages.html?view=notices">通知公告</a></div><div class="footer-column"><h3>展览典藏</h3><a href="pages.html?view=permanent">常设展览</a><a href="pages.html?view=temporary">临时展览</a><a href="pages.html?view=collection">馆藏文物</a><a href="pages.html?view=digital">数字文物</a></div><div class="footer-column"><h3>庐博概况</h3><a href="pages.html?view=about">关于庐博</a><a href="pages.html?view=venues">馆群导览</a><a href="pages.html?view=education">文物观察</a><a href="index.html">返回首页</a></div></div><div class="footer-bottom"><span>庐山博物馆</span><a href="index.html">回到首页</a></div></div></div></section>
 </main>
-<div id="progress" class="hidden"><span class="progress-label" id="progress-label">首页</span><div class="progress-actions"><div class="progress-track" id="progress-track" aria-label="章节导航"></div><button data-prev aria-label="上一阶段或上一屏"><svg viewBox="0 0 20 20"><path d="m4 12 6-6 6 6"/></svg></button><button data-next aria-label="下一阶段或下一屏"><svg viewBox="0 0 20 20"><path d="m4 8 6 6 6-6"/></svg></button></div></div><p class="sr-only" id="live-status" aria-live="polite"></p>
-<dialog id="menu-dialog" class="dialog menu-dialog"><div class="dialog-head"><h2 id="site-index-title" data-zh="目录" data-en="Explore">目录</h2><button class="close-dialog" aria-label="关闭">×</button></div><nav aria-labelledby="site-index-title" class="dialog-body site-index"><div class="site-index__groups"><section><h3 data-zh="典藏与展览" data-en="Collections &amp; exhibitions">典藏与展览</h3><button type="button" data-go="collection" data-zh="馆藏文物" data-en="Collection">馆藏文物</button><button type="button" data-go="digital" data-zh="数字文物" data-en="3D object">数字文物</button><button type="button" data-go="permanent" data-zh="常设展览" data-en="Permanent exhibitions">常设展览</button><button type="button" data-go="temporary" data-zh="临时展览" data-en="Temporary exhibitions">临时展览</button></section><section><h3 data-zh="参观与导览" data-en="Visit &amp; orientation">参观与导览</h3><button type="button" data-go="visit" data-zh="参观服务" data-en="Visitor services">参观服务</button><button type="button" data-open="map" data-zh="庐博概况 · 地图" data-en="About &amp; map">庐博概况 · 地图</button><button type="button" data-go="museums" data-zh="馆群导览" data-en="Museum venues">馆群导览</button></section></div><div class="site-index__links"><button type="button" data-go="hero" data-zh="首页" data-en="Home">首页</button><button type="button" data-go="news" data-zh="最新资讯" data-en="News">最新资讯</button><button type="button" data-open="education" data-zh="教育文创" data-en="Learning">教育文创</button><button type="button" data-open="search" data-zh="站内搜索" data-en="Search">站内搜索</button></div></nav></dialog>
+<dialog id="folio-dialog" class="dialog folio-sheet" aria-labelledby="folio-sheet-title"><div class="dialog-head"><h2 id="folio-sheet-title"></h2><button class="close-dialog" aria-label="关闭">×</button></div><div class="dialog-body"><div class="folio-pair"></div><a href="pages.html?view=digital" class="plain-action" data-zh="浏览数字馆藏" data-en="Explore the digital collection">浏览数字馆藏</a></div></dialog>
+<dialog id="menu-dialog" class="dialog menu-dialog"><div class="dialog-head"><h2 id="site-index-title" data-zh="目录" data-en="Explore">目录</h2><button class="close-dialog" aria-label="关闭">×</button></div><nav aria-labelledby="site-index-title" class="dialog-body site-index" data-site-menu></nav></dialog>
 <dialog id="detail-dialog" class="dialog"><div class="dialog-head"><h2 id="detail-title"></h2><button class="close-dialog" aria-label="关闭">×</button></div><div class="dialog-body"><div class="detail-image-shell" id="detail-shell"><img id="detail-image" alt=""></div><p id="detail-copy" class="detail-meta"></p><div class="detail-controls"><button id="detail-prev">上一件</button><button id="detail-next">下一件</button></div></div></dialog>
 <dialog id="text-dialog" class="dialog"><div class="dialog-head"><h2 id="text-title"></h2><button class="close-dialog" aria-label="关闭">×</button></div><div class="dialog-body" id="text-body"></div></dialog>
 <dialog id="search-dialog" class="dialog"><div class="dialog-head"><h2 data-zh="站内搜索" data-en="Search">站内搜索</h2><button class="close-dialog" aria-label="关闭">×</button></div><div class="dialog-body"><label class="sr-only" for="search-input">输入展览、馆群或文物关键词</label><input id="search-input" class="search-input" type="search" placeholder="搜索展览、馆群、文物" autocomplete="off"><div id="search-results" class="search-results"></div></div></dialog>
@@ -1361,12 +1500,1228 @@ html:not(.alternate-edition) #hero .arrival-primary:hover::after,#visit .visit-i
 </dialog>
 <dialog id="education-dialog" class="dialog"><div class="dialog-head"><h2 data-zh="文物观察" data-en="Look closely">文物观察</h2><button class="close-dialog" aria-label="关闭">×</button></div><div class="dialog-body education-layout"><div class="education-image"><img id="education-img" data-asset="stage-3" alt="文物纹理观察"></div><div><h3 class="education-question">先看器形，<br>再看表面的细节。</h3><p>观察口沿的起伏、器身的浮雕，以及表面的线条。</p><div class="education-controls"><button data-edu="stage-2">观察器形</button><button data-edu="stage-3" class="selected">观察纹理</button></div><button class="plain-action" data-go="digital">重新体验数字文物</button></div></div></dialog>
 
-<dialog id="map-dialog" class="dialog map-dialog" aria-label="庐山博物馆地图导览"><div class="dialog-head"><button class="logo-button" data-go="0" aria-label="回到首页"><img src="assets/cfab20948bef02db.webp" data-asset="lushan-mark" alt="庐山博物馆"></button><button class="close-dialog" aria-label="关闭地图">×</button></div><div id="visitor-map-mount" aria-label="五级地图导览"></div></dialog>
-<script defer src="assets/museum-268e7e582487.js"></script>
-<script defer src="assets/museum-60292093620b.js"></script>
-<script defer src="assets/museum-6e780ad43af2.js"></script>
-<script defer src="assets/museum-863e2616704d.js"></script>
-<script defer src="assets/museum-4f67dd17b7d8.js"></script>
-<script defer src="assets/museum-b868085c7f96.js"></script>
-<script defer src="assets/museum-3c727cbb6bae.js"></script>
+
+
+
+<script>
+
+'use strict';
+const ASSETS={
+  "poster-contest": "assets/images/poster-contest.webp",
+  "poster-new-era": "assets/images/poster-new-era.webp",
+  "temporary-exhibition": "assets/images/temporary-exhibition.webp",
+  "museum-meilu": "assets/images/museum-meilu.webp",
+  "artifact-scroll-landscape": "assets/images/artifact-scroll-landscape.webp",
+  "museum-zhou": "assets/images/museum-zhou.webp",
+  "artifact-square-bowl": "assets/images/artifact-square-bowl.webp",
+  "museum-lushan": "assets/images/museum-lushan.webp",
+  "poster-finale": "assets/images/poster-finale.webp",
+  "poster-exchange": "assets/images/poster-exchange.webp",
+  "artifact-book": "assets/images/artifact-book.webp",
+  "poster-stars": "assets/images/poster-stars.webp",
+  "artifact-scroll-plum": "assets/images/artifact-scroll-plum.webp",
+  "poster-luyue": "assets/images/poster-luyue.webp",
+  "news-museum": "assets/images/news-museum.webp",
+  "museum-guiyun": "assets/images/museum-guiyun.webp",
+  "logo": "assets/images/logo.webp",
+  "artifact-green-jar": "assets/images/artifact-green-jar.webp",
+  "poster-landscape": "assets/images/poster-landscape.webp",
+  "poster-prologue": "assets/images/poster-prologue.webp",
+  "artifact-floral-vase": "assets/images/artifact-floral-vase.webp",
+  "museum-villa": "assets/images/museum-villa.webp",
+  "poster-peaks": "assets/images/poster-peaks.webp",
+  "artifact-red-vase": "assets/images/artifact-red-vase.webp",
+  "museum-xiufeng": "assets/images/museum-xiufeng.webp",
+  "artifact-inkstone": "assets/images/artifact-inkstone.webp",
+  "poster-origins": "assets/images/poster-origins.webp",
+  "artifact-scroll-figures": "assets/images/artifact-scroll-figures.webp",
+  "artifact-box": "assets/images/artifact-box.webp",
+  "artifact-plate": "assets/images/artifact-plate.webp",
+  "artifact-birds": "assets/images/artifact-birds.webp",
+  "hero-art": "assets/images/hero-art.webp",
+  "landscape-fallback": "assets/images/landscape-fallback.webp",
+  "lushan-handscroll": "assets/images/lushan-handscroll.webp",
+  "lushan-mark": "assets/images/lushan-mark.webp",
+  "lushan-pine": "assets/images/lushan-pine.webp",
+  "visit-building": "assets/images/visit-building.webp",
+  "visit-hall": "assets/images/visit-hall.webp",
+  "stage-0": "assets/images/stage-0.webp",
+  "stage-1": "assets/images/stage-1.webp",
+  "stage-2": "assets/images/stage-2.webp",
+  "stage-3": "assets/images/stage-3.webp",
+  "model-0020": "assets/images/model-0020.webp",
+  "model-2198": "assets/images/model-2198.webp",
+  "visit-hall-720": "assets/images/visit-hall-720.webp",
+  "visit-hall-2200": "assets/images/visit-hall-2200.webp",
+  "temporary-exhibition-720": "assets/images/temporary-exhibition-720.webp",
+  "temporary-exhibition-2200": "assets/images/temporary-exhibition-2200.webp",
+  "temporary-real": "assets/images/temporary-real.webp",
+  "temporary-real-720": "assets/images/temporary-real-720.webp",
+  "temporary-real-2200": "assets/images/temporary-real-2200.webp",
+  "pdf-photo-landscape": "assets/images/pdf-photo-landscape.webp",
+  "pdf-photo-peaks": "assets/images/pdf-photo-peaks.webp",
+  "pdf-photo-origins": "assets/images/pdf-photo-origins.webp",
+  "pdf-photo-stars": "assets/images/pdf-photo-stars.webp",
+  "pdf-photo-contest": "assets/images/pdf-photo-contest.webp",
+  "pdf-photo-luyue": "assets/images/pdf-photo-luyue.webp",
+  "pdf-photo-exchange": "assets/images/pdf-photo-exchange.webp",
+  "pdf-photo-new-era": "assets/images/pdf-photo-new-era.webp"
+};
+const EXTERNAL_MAP='https://uri.amap.com/search?keyword=%E5%BA%90%E5%B1%B1%E5%8D%9A%E7%89%A9%E9%A6%86%20%E4%B8%AD%E5%85%AB%E8%B7%AF6%E5%8F%B7&city=%E5%BA%90%E5%B1%B1%E5%B8%82&view=map';
+const museums=[['museum-guiyun','归云境分馆'],['museum-lushan','庐山市博物馆'],['museum-zhou','周恩来纪念室'],['museum-villa','庐山别墅博物馆（李德立别墅）'],['museum-xiufeng','秀峰石刻专题馆'],['museum-meilu','美庐别墅']];
+const posters=[['poster-prologue','序厅'],['poster-landscape','奇秀匡庐'],['poster-peaks','云锁高峰'],['poster-origins','绝世而立'],['poster-stars','星耀匡阜'],['poster-contest','重峦竞胜'],['poster-luyue','庐岳之崇'],['poster-exchange','中西汇通'],['poster-new-era','庐蠡新歌'],['poster-finale','庐山天下悠']];
+const artifacts=[['artifact-box','木盒'],['artifact-book','书帖'],['artifact-birds','花鸟瓷板'],['artifact-plate','彩绘瓷盘'],['artifact-scroll-figures','人物画轴'],['artifact-scroll-landscape','山水画轴'],['artifact-square-bowl','青花方斗'],['artifact-red-vase','红釉瓶'],['artifact-floral-vase','粉彩花鸟瓶'],['artifact-scroll-plum','梅花画轴'],['artifact-green-jar','绿釉罐'],['artifact-inkstone','圆形砚台']];
+const scanRecords = new Map((window.museumCollectionRecords || []).map(record => [record.id, record]));
+for (const record of scanRecords.values()) ASSETS[record.id] = record.image;
+artifacts.unshift(...Array.from(scanRecords.values(), record => [record.id, record.title]));
+const digitalModels = new Map(window.digitalCollection.map(record => {
+  const key = record.id === 'stage-3' ? record.id : 'model-' + record.id;
+  ASSETS[key] = record.poster;
+  return [key,record];
+}));
+function selectStageExhibit(exhibits) {
+  const storageKey = 'museum.home.exhibit';
+  const reload = homeNavigationType === 'reload';
+  let previous = history.state?.museumExhibit;
+  try { previous ??= sessionStorage.getItem(storageKey); } catch {}
+  const current = exhibits.find(item => item.id === previous);
+  if (current && !reload) return current;
+  const candidates = current && exhibits.length > 1 ? exhibits.filter(item => item !== current) : exhibits;
+  const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+  try { sessionStorage.setItem(storageKey, chosen.id); } catch {}
+  try { history.replaceState({...history.state, museumExhibit: chosen.id}, ''); } catch {}
+  return chosen;
+}
+const stageExhibit = selectStageExhibit(window.museumStageExhibits.filter(exhibit =>
+  window.digitalCollection.some(record => record.id === exhibit.id)));
+const stageRecord = window.digitalCollection.find(record => record.id === stageExhibit.id);
+const overview = Array.from(digitalModels, ([key,record]) => [key,record.title,record.id])
+  .sort((a,b) => Number(b[2] === stageRecord.id) - Number(a[2] === stageRecord.id));
+function modelUrl(record) { return 'model.html?id=' + encodeURIComponent(record.id); }
+document.getElementById('stage-model-link').href = modelUrl(stageRecord);
+
+const articleRows=view=>window.museumArticles.filter(item=>item.view===view).map(item=>[item.zh,item.url,item.summary]);
+const newsItems=articleRows('news'), noticeItems=articleRows('notices');
+const articleIndex=new Map([...newsItems,...noticeItems].map(([title,url,summary])=>[title,{url,summary}]));
+const news=newsItems.map(item=>item[0]), notices=noticeItems.map(item=>item[0]);
+const sceneNamesEn=['Home','Visitor services','Digital object','Digital collection','Latest news','Museum guide','Permanent exhibitions','Temporary exhibitions','Collection','About the museum','Site navigation'];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function applyImages(root) {
+  root.querySelectorAll('img[data-asset]').forEach(image => {
+    const key = image.dataset.asset;
+    const preview = image.closest('#scan-gallery,#artifact-grid') && scanRecords.get(key)?.thumbnail;
+    const src = preview || ASSETS[key];
+    if (!src || image.hasAttribute('src')) return;
+    image.decoding = 'async';
+    if (preview) image.loading='lazy';
+    if (image.dataset.srcset) image.srcset = image.dataset.srcset;
+    image.src = src;
+  });
+}
+const rendererLoads = new Map();
+function loadRenderer(name, src = 'assets/js/' + name + '.js') {
+  if (rendererLoads.has(name)) return rendererLoads.get(name);
+  const pending = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () => {
+      script.remove();
+      rendererLoads.delete(name);
+      reject(new Error('Unable to load ' + name));
+    };
+    document.head.append(script);
+  });
+  rendererLoads.set(name, pending);
+  return pending;
+}
+function makeButton(asset,title,cls,content){const b=document.createElement('button');b.className=cls+' reveal-item';b.dataset.detail=asset;b.setAttribute('aria-label','查看'+title);b.innerHTML=content;return b;}
+overview.forEach(([key,title], index) => {
+  const record = digitalModels.get(key);
+  const link = document.createElement('a');
+  link.className = 'overview-card reveal-item';
+  link.href = modelUrl(record);
+  link.setAttribute('aria-label', '查看' + title + '三维模型');
+  const image = document.createElement('img');
+  image.className = 'overview-image';
+  image.loading = 'lazy';
+  image.width = image.height = 780;
+  image.dataset.asset = key;
+  image.alt = '';
+  if (!index) {
+    image.id = 'overview-first-image';
+    image.src = stageExhibit.frames[3];
+  }
+  const label = document.createElement('span');
+  label.className = 'card-label';
+  label.textContent = title;
+  const caption = document.createElement('small');
+  caption.className = 'model-caption';
+  caption.textContent = [record.era,record.material,'旋转查看 ↗'].filter(Boolean).join(' · ');
+  link.append(image,label,caption);
+  $('#overview-grid').append(link);
+});
+for (const record of scanRecords.values()) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.dataset.scanPhoto = record.id;
+  button.setAttribute('aria-label', '查看' + record.title + '图像，编号' + record.code);
+  const image = document.createElement('img');
+  image.dataset.asset = record.id;
+  image.alt = '';
+  image.loading = 'lazy';
+  const title = document.createElement('strong');
+  title.textContent = record.title;
+  const code = document.createElement('small');
+  code.textContent = record.era + ' · ' + record.code;
+  button.append(image,title,code);
+  $('#scan-gallery').append(button);
+}
+museums.forEach(([a,t],i)=>{const b=makeButton(a,t,'museum-card',`<figure><img data-asset="${a}" alt="${t}"><figcaption>${t}</figcaption></figure>`);b.style.setProperty('--delay',i*50+'ms');$('#museum-grid').append(b);});
+posters.forEach(([a,t],i)=>{const b=makeButton(a,t,'poster-button',`<img data-asset="${a}" alt="${t}展览海报">`);b.style.setProperty('--delay',(i%5)*55+'ms');$('#poster-grid').append(b);});
+artifacts.forEach(([a,t],i)=>{const b=makeButton(a,t,'artifact-card',`<img data-asset="${a}" alt="${t}"><p>${t}</p>`);b.style.setProperty('--delay',(i%4)*50+'ms');$('#artifact-grid').append(b);});
+function makeArticle(t,type){const b=document.createElement('button');b.className='news-row';b.dataset.article=t;const label=document.createElement('span');label.textContent=t;const note=document.createElement('span');note.textContent=type;b.append(label,note);return b;}
+news.forEach((t,i)=>{const row=makeArticle(t,'资讯');row.style.setProperty('--delay',i*85+'ms');$('#news-list').append(row);});notices.forEach((t,i)=>{const row=makeArticle(t,'公告');row.style.setProperty('--delay',i*95+'ms');$('#notice-list').append(row);});
+applyImages($('#header')); applyImages($('#hero'));
+['footer-map-link','service-map-link','map-external-link','visit-directions','atlas-directions-link'].forEach(id=>{const link=document.getElementById(id);if(link)link.href=EXTERNAL_MAP;});
+
+const scenes=$$('.scene');
+function sceneNumber(target){return /^\d+$/.test(String(target))?Number(target):scenes.findIndex(s=>s.id===target);}
+let scene=0, progress=0, language='zh';
+let detailGroup=[], detailIndex=0;
+let dialogTrail=[], dialogOrigin=null;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let artifactJourney=0;
+const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
+$$('#overview-grid .overview-card').forEach((el,i)=>el.style.setProperty('--delay',i*65+'ms'));
+$$('.footer-column').forEach((el,i)=>el.style.setProperty('--delay',i*90+'ms'));
+
+const digitalStage = $('#digital');
+digitalStage.dataset.motion = stageExhibit.motion;
+const digitalIndex = scenes.indexOf(digitalStage);
+const presentation = digitalStage.querySelector('.artifact-presentation');
+const artifactCanvas = digitalStage.querySelector('#artifact-canvas');
+const previewFrames = Array.from(digitalStage.querySelectorAll('[data-stage-frame]'));
+const previewLayer = digitalStage.querySelector('.artifact-preview-frames');
+const frameStops = stageExhibit.frameStops;
+const inspectButton = digitalStage.querySelector('.object-lens');
+const finishButton = digitalStage.querySelector('[data-artifact-finish]');
+const stageMotionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const completeAt = .84;
+let artifactEngine = null, artifactPromise = null, rendererState = 'waiting';
+let retryableAssetFailure = false, retriedAssets = false;
+let warmupPending = false, artifactVisible = false, paintedProgress = -1;
+let landingActive = false, landingTravel = 0;
+let shownY = -1, stageHeight = 0, viewportHeight = 0, inspectionKey = '';
+
+function setRendererState(state) {
+  rendererState=state;
+  if (state!=='live') presentation.classList.remove('has-artifact-engine');
+  paintedProgress=-1;
+}
+function startMuseumArtifact() {
+  if (artifactPromise) return artifactPromise;
+  setRendererState('loading');
+  artifactPromise=(async()=>{
+    let assetsReady = false;
+    try {
+      await Promise.all([
+        loadRenderer('artifact-stage'),
+        loadRenderer('artifact-geometry'),
+        loadRenderer('mesh-' + stageRecord.id, 'assets/collections/stage-meshes/' + stageRecord.id + '.js')
+      ]);
+      assetsReady = true;
+      const options={
+        encodedMesh:window.museumStageMeshes[stageRecord.id],
+        motion:stageExhibit.motion,
+        quality:matchMedia('(pointer:coarse)').matches?'low':'auto',
+        dpr:Math.min(devicePixelRatio||1,1.5)
+      };
+      const prepared=await window.prepareArtifactMount(artifactCanvas,options);
+      artifactEngine=window.mountArtifactStage(artifactCanvas,{...options,prepared});
+      await artifactEngine.ready;
+      if (artifactEngine.getStatus().mode==='failed') throw new Error('Artifact renderer unavailable');
+      setRendererState('live');
+    } catch {
+      artifactEngine?.dispose?.();
+      artifactEngine=null;
+      setRendererState('fallback');
+      retryableAssetFailure = !assetsReady;
+      if (retryableAssetFailure && !retriedAssets && navigator.onLine) {
+        retriedAssets = true;
+        setTimeout(retryArtifactAssets, 1600);
+      }
+    }
+    syncDigitalArtifactScroll();
+    if (detailView) artifactEngine?.setDetailView(true);
+    return artifactEngine;
+  })();
+  return artifactPromise;
+}
+window.startMuseumArtifact=startMuseumArtifact;
+function retryArtifactAssets() {
+  if (!retryableAssetFailure || rendererState !== 'fallback') return;
+  retryableAssetFailure = false;
+  artifactPromise = null;
+  setRendererState('waiting');
+  queueReadingPosition();
+}
+function approachingArtifact(top) {
+  return window.scrollY>viewportHeight*.12 && top>=0 && top<viewportHeight*1.45;
+}
+function requestArtifact(urgent) {
+  if (artifactPromise) return;
+  if (urgent) {
+    startMuseumArtifact();
+    return;
+  }
+  if (warmupPending || navigator.connection?.saveData) return;
+  requestPreviewFrame(0);
+  warmupPending=true;
+  const prepareNearby=()=>{
+    warmupPending=false;
+    const top=sectionTops[digitalIndex]-window.scrollY;
+    if (!document.hidden && !$('dialog[open]') && approachingArtifact(top)) startMuseumArtifact();
+  };
+  if (window.requestIdleCallback) requestIdleCallback(prepareNearby,{timeout:350});
+  else setTimeout(prepareNearby,0);
+}
+function requestPreviewFrame(index) {
+  const image=previewFrames[index];
+  if (!image.hasAttribute('src')) image.src=stageExhibit.frames[index];
+}
+function paintPreview(p) {
+  const framing=inscriptionFraming(p,presentation.clientWidth,presentation.clientHeight,stageExhibit.motion);
+  previewLayer.style.transform='translate('+framing.x*50+'%,'+(-framing.y*50)+'%) scale('+framing.scale+')';
+  const stop = p<=frameStops[1]?1:p<=frameStops[2]?2:3;
+  if (p < frameStops[stop]) requestPreviewFrame(stop-1);
+  if (p > frameStops[stop-1]) requestPreviewFrame(stop);
+  // A slow request can leave a gap between available frames. Blend only images
+  // the browser can already paint, so a previously visible object stays visible.
+  const ready=previewFrames.map((image,i)=>image.complete && image.naturalWidth ? i : -1).filter(i=>i>=0);
+  if (!ready.length) return;
+  const right=ready.find(i=>frameStops[i]>=p) ?? ready[ready.length-1];
+  const left=ready.filter(i=>frameStops[i]<=p).pop() ?? ready[0];
+  const mix=left===right?0:clamp((p-frameStops[left])/(frameStops[right]-frameStops[left]));
+  previewFrames.forEach((image,i)=>{
+    const weight=i===left?1-mix:i===right?mix:0;
+    const opacity=Number(weight.toFixed(3)).toString();
+    if(image.style.opacity!==opacity) image.style.opacity=opacity;
+  });
+}
+function inspectionAvailable() { return artifactVisible && !landingActive && progress>=1; }
+function syncInspection(){
+  const available=inspectionAvailable(),en=language==='en';
+  const key=[available,detailView,en].join('-');
+  if(key===inspectionKey)return;
+  inspectionKey=key;
+  inspectButton.hidden=!available;
+  inspectButton.firstElementChild.textContent=en?(detailView?'Whole object':'Close-up'):(detailView?'查看全貌':'查看特写');
+  inspectButton.setAttribute('aria-pressed',String(detailView));
+  const lang=en?'en':'zh';
+  finishButton.dataset.zh=stageExhibit.id==='stage-3'?'直接看成器':'直接看全貌';
+  finishButton.textContent=finishButton.dataset[lang];
+  inspectButton.setAttribute('aria-label',detailView?(en?'View the whole object':'查看文物全貌'):stageExhibit.inspect[lang]);
+  artifactCanvas.setAttribute('aria-label',en?'Three-dimensional reconstruction: '+stageExhibit.title.en:stageExhibit.title.zh+'的三维重建');
+}
+function setDetailView(value) {
+  detailView=value;
+  artifactEngine?.setDetailView(value);
+  presentation.classList.toggle('is-close',value);
+  syncInspection();
+}
+function stageRange() {
+  if(!viewportHeight)viewportHeight=window.innerHeight;
+  if(!stageHeight)stageHeight=presentation.clientHeight;
+  const travel=Math.max(0,sectionTops[digitalIndex+1]-sectionTops[digitalIndex]-stageHeight);
+  const entry=headerHeight+viewportHeight*.245;
+  const exit=Math.min(headerHeight+viewportHeight*.035,viewportHeight-stageHeight-28);
+  const span=Math.max(1,travel+entry-exit);
+  return {entry,travel,span};
+}
+function syncDigitalArtifactScroll() {
+  if (!sectionTops.length) return;
+  const boxTop=sectionTops[digitalIndex]-window.scrollY;
+  const {entry,travel,span}=stageRange();
+  const reduced=stageMotionPreference.matches;
+  artifactJourney=reduced?1:clamp((entry-boxTop)/span);
+  const offset=reduced?0:Math.round(travel*artifactJourney*10)/10;
+  const position=reduced?1:clamp(artifactJourney/completeAt);
+  const top=boxTop+offset;
+  const near=top+stageHeight>headerHeight+1 && top<viewportHeight*1.5;
+  const visible=near && top<viewportHeight && !document.hidden && !$('dialog[open]');
+  if (visible || (!document.hidden && !$('dialog[open]') && approachingArtifact(boxTop))) requestArtifact(visible);
+  if (offset!==shownY) {
+    shownY=offset;
+    presentation.style.transform='translate3d(0,'+offset+'px,0)';
+  }
+  const landing=window.syncMuseumArtifactLanding?.({
+    canvas:artifactCanvas,stage:digitalStage,presentation,progress:position,visible,rendererState,
+    stageTop:top,stageHeight,viewportHeight,headerHeight,reduced,
+    completedScrollY:sectionTops[digitalIndex]-entry+span*completeAt
+  });
+  if (landing?.needRenderer && !document.hidden && !$('dialog[open]')) requestArtifact(true);
+  const stageVisible=visible && !digitalStage.classList.contains('artifact-shelved');
+  const travelFraction=clamp(landing?.travel||0);
+  const inLanding=Boolean(landing?.active);
+  if (position===paintedProgress && stageVisible===artifactVisible && landingTravel===travelFraction && landingActive===inLanding && !landing?.afterFrame) return;
+  landingTravel=travelFraction;
+  landingActive=inLanding;
+  progress=position;
+  paintedProgress=position;
+  artifactVisible=stageVisible;
+  const phase=stageExhibit.phases.zh[position>=1?3:position<.33?0:position<.72?1:2];
+  if (digitalStage.dataset.phase!==phase) digitalStage.dataset.phase=phase;
+  finishButton.hidden=position>=1;
+  if ((!stageVisible || inLanding || position<1) && detailView) setDetailView(false);
+  if (rendererState==='live') {
+    const reveal=(stageVisible || inLanding) && !presentation.classList.contains('has-artifact-engine');
+    artifactEngine.setFrame(position,stageVisible || inLanding,travelFraction,reveal || Boolean(landing?.afterFrame));
+    if (reveal) presentation.classList.add('has-artifact-engine');
+    landing?.afterFrame?.();
+  } else if (stageVisible) paintPreview(position);
+  stageInscriptions.setActive(stageVisible && !inLanding);
+  stageInscriptions.paint(position);
+  syncInspection();
+}
+window.syncDigitalArtifactScroll=syncDigitalArtifactScroll;
+function initArtifact() {
+  for (const frame of previewFrames) frame.addEventListener('load',()=>{
+    if (artifactVisible && rendererState!=='live') paintPreview(progress);
+  });
+  window.addEventListener('online', retryArtifactAssets);
+  new ResizeObserver(([entry])=>{
+    stageHeight=entry.contentRect.height;
+    viewportHeight=window.innerHeight;
+    queueReadingPosition();
+  }).observe(presentation);
+  document.addEventListener('visibilitychange',queueReadingPosition);
+  stageMotionPreference.addEventListener('change',queueReadingPosition);
+  $$('dialog').forEach(d=>new MutationObserver(queueReadingPosition).observe(d,{attributes:true,attributeFilter:['open']}));
+  artifactCanvas.addEventListener('webglcontextlost',()=>{
+    setRendererState('fallback');queueReadingPosition();
+  });
+  artifactCanvas.addEventListener('webglcontextrestored',()=>requestAnimationFrame(()=>{
+    if (artifactEngine?.getStatus().mode==='webgl') setRendererState('live');
+    queueReadingPosition();
+  }));
+  inspectButton.addEventListener('click',()=>setDetailView(!detailView));
+  finishButton.addEventListener('click',()=>{
+    const {entry,span}=stageRange();
+    window.scrollTo({top:Math.ceil(sectionTops[digitalIndex]-entry+span*completeAt),behavior:stageMotionPreference.matches?'instant':'smooth'});
+    artifactCanvas.focus({preventScroll:true});
+  });
+}
+
+function updateChrome(){
+  for(const item of $$('#menu-dialog [data-go]')){
+    if(item.dataset.go===scenes[scene].id)item.setAttribute('aria-current','location');
+    else item.removeAttribute('aria-current');
+  }
+  syncInspection();
+}
+function focusScene(index=scene){
+  const section=scenes[index];
+  section.tabIndex=-1;
+  section.focus({preventScroll:true});
+}
+function restoreFocus(target){
+  const visible=target?.isConnected&&!target.closest('[inert],dialog:not([open])')&&target.getClientRects().length&&getComputedStyle(target).visibility!=='hidden';
+  if(visible)target.focus({preventScroll:true});else focusScene();
+}
+function updateDialogBack(d){
+  const button=d.querySelector('.close-dialog');if(!button)return;
+  if(!button.dataset.closeLabel)button.dataset.closeLabel=button.getAttribute('aria-label')||'关闭';
+  const previous=dialogTrail.at(-1)?.dialog;
+  const label=previous?.id==='search-dialog'?'返回搜索结果':previous?.id==='menu-dialog'?'返回目录':previous?'返回上一页':button.dataset.closeLabel;
+  button.textContent=previous?'←':'×';button.setAttribute('aria-label',label);button.title=label;
+}
+function closeDialogs(){dialogTrail=[];dialogOrigin=null;$$('dialog[open]').forEach(d=>d.close());}
+function returnFromDialog(){
+  const current=$('dialog[open]');if(!current)return;current.close();
+  const previous=dialogTrail.pop();
+  if(previous){previous.dialog.showModal();previous.dialog.scrollTop=previous.scrollTop;updateDialogBack(previous.dialog);restoreFocus(previous.focus);}
+  else {const origin=dialogOrigin;dialogOrigin=null;restoreFocus(origin);}
+}
+// Read native scroll position once per frame for the directory and digital artwork.
+let detailView = false;
+let readingFrame = 0, layoutChanged = true, headerHeight = 0;
+let sectionTops = [], lastScrollTop = 0;
+const header = $('#header');
+let savedReadingTimer = 0, restoreTimer = 0, restoringReading = null;
+const readingAddress=()=>location.pathname+location.search+location.hash;
+
+function saveReading(){
+  clearTimeout(savedReadingTimer);
+  if (restoringReading || !sectionTops.length) return;
+  if (layoutChanged) measureSections();
+  const y=window.scrollY, line=y+headerHeight;
+  let i=0;
+  while(i+1<scenes.length && sectionTops[i+1]<=line) i++;
+  const offset=line-sectionTops[i];
+  const depth=(sectionTops[i+1]??document.documentElement.scrollHeight)-sectionTops[i];
+  const point={address:readingAddress(), section:scenes[i].id, y, offset,
+    ratio:depth>0?offset/depth:0, width:document.documentElement.clientWidth};
+  if (!stageMotionPreference.matches) {
+    const {entry,span}=stageRange();
+    const journey=(y-sectionTops[digitalIndex]+entry)/span;
+    if(journey>=0 && journey<=1) point.journey=journey;
+  }
+  try {history.replaceState({...history.state,museumReading:point},'');} catch {}
+  try {sessionStorage.setItem('museum.reading:'+point.address,JSON.stringify(point));} catch {}
+}
+
+function readCheckpoint(allowBackup){
+  let point=history.state?.museumReading;
+  const address=readingAddress();
+  if(allowBackup && point?.address!==address){
+    try {point=JSON.parse(sessionStorage.getItem('museum.reading:'+address)||'null');} catch {}
+  }
+  return point?.address===address && Number.isFinite(point.y) && Number.isFinite(point.offset) ? point : null;
+}
+
+function cancelReadingRestore(){
+  clearTimeout(restoreTimer);
+  restoringReading=null;
+}
+
+function alignSavedReading(){
+  const point=restoringReading;
+  if(!point) return;
+  let top=point.y;
+  if(point.y===0) top=0;
+  else if(Number.isFinite(point.journey) && !stageMotionPreference.matches){
+    const {entry,span}=stageRange();
+    top=sectionTops[digitalIndex]-entry+span*point.journey;
+  }else{
+    const i=scenes.findIndex(s=>s.id===point.section);
+    if(i>=0){
+      const depth=(sectionTops[i+1]??document.documentElement.scrollHeight)-sectionTops[i];
+      const changedWidth=Math.abs(document.documentElement.clientWidth-point.width)>32;
+      top=sectionTops[i]-headerHeight+(changedWidth?depth*point.ratio:point.offset);
+    }
+  }
+  top=Math.min(lastScrollTop,Math.max(0,Math.round(top)));
+  if(Math.abs(window.scrollY-top)>1) window.scrollTo({top,behavior:'instant'});
+}
+
+function restoreReading(point){
+  clearTimeout(savedReadingTimer);
+  cancelReadingRestore();
+  if(!point) return;
+  restoringReading=point;
+  measureSections();
+  alignSavedReading();
+  // Native fragment restoration and font metrics can settle after DOMContentLoaded.
+  const settle=()=>{
+    if(restoringReading!==point) return;
+    refreshLayout();
+    restoreTimer=setTimeout(()=>{
+      if(restoringReading!==point) return;
+      measureSections(); alignSavedReading(); cancelReadingRestore();
+    },220);
+  };
+  if(document.readyState==='complete') settle();
+  else window.addEventListener('load',settle,{once:true});
+}
+
+function measureSections(){
+  headerHeight = header.offsetHeight;
+  lastScrollTop = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  sectionTops = scenes.map(section => section.getBoundingClientRect().top + window.scrollY);
+  layoutChanged = false;
+}
+function observeReadingPosition(){
+  readingFrame = 0;
+  if (layoutChanged) measureSections();
+  if (restoringReading) alignSavedReading();
+  const y = window.scrollY;
+  const readingLine = y + headerHeight + Math.min(148, window.innerHeight * .17);
+  let current = 0;
+  for (let i=1; i<sectionTops.length && sectionTops[i]<=readingLine; i++) current=i;
+  if (y > 0 && y >= lastScrollTop-2) current=scenes.length-1;
+  if (current !== scene) {
+    const previous=scene;
+    scene=current;
+    updateChrome();
+    window.dispatchEvent(new CustomEvent('museum:scenechange',{detail:{scene,id:scenes[scene].id,previous}}));
+  }
+  window.syncDigitalArtifactScroll?.();
+}
+function queueReadingPosition(){
+  if (!readingFrame) readingFrame=requestAnimationFrame(observeReadingPosition);
+}
+function refreshLayout(){
+  layoutChanged=true;
+  queueReadingPosition();
+}
+function sectionTop(index){
+  if (layoutChanged) measureSections();
+  if (index===digitalIndex && !stageMotionPreference.matches) {
+    return Math.max(0,Math.floor(sectionTops[index]-stageRange().entry));
+  }
+  return Math.max(0,sectionTops[index]-headerHeight);
+}
+function go(index){
+  if (!scenes[index]) return;
+  cancelReadingRestore();
+  closeDialogs();
+  const section=scenes[index];
+  applyImages(section);
+  const top=sectionTop(index);
+  const nearby=Math.abs(top-window.scrollY)<innerHeight*2;
+  if(location.hash !== '#'+section.id) {
+    saveReading();
+    const next={...history.state};
+    delete next.museumReading;
+    history.pushState(next,'','#'+section.id);
+  }
+  focusScene(index);
+  window.scrollTo({top,behavior:nearby && !matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
+  queueReadingPosition();
+}
+function startReading(){
+  const sizes=new ResizeObserver(refreshLayout);
+  for(const el of [header,...scenes]) sizes.observe(el);
+  const images=new IntersectionObserver(entries=>{
+    for(const entry of entries) if(entry.isIntersecting){
+      applyImages(entry.target);
+      images.unobserve(entry.target);
+    }
+  },{rootMargin:'640px 0px'});
+  for(const section of scenes) images.observe(section);
+  window.addEventListener('scroll',()=>{
+    queueReadingPosition();
+    clearTimeout(savedReadingTimer);
+    if(!restoringReading) savedReadingTimer=setTimeout(saveReading,160);
+  },{passive:true});
+  window.addEventListener('scrollend',saveReading);
+  window.addEventListener('pagehide',saveReading);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) saveReading();});
+  for(const type of ['wheel','touchstart','pointerdown','keydown'])
+    window.addEventListener(type,cancelReadingRestore,{capture:true,passive:true});
+  window.addEventListener('resize',refreshLayout);
+  window.addEventListener('pageshow',event=>{
+    refreshLayout();
+    if(event.persisted) restoreReading(readCheckpoint(true));
+  });
+  window.addEventListener('popstate',()=>restoreReading(readCheckpoint(false)));
+  window.addEventListener('hashchange',refreshLayout);
+  const initial=scenes.findIndex(s=>s.id===location.hash.slice(1));
+  const returning=homeNavigationType==='back_forward';
+  const checkpoint=returning ? readCheckpoint(true) : null;
+  if(homeNavigationType==='reload') {
+    window.scrollTo({top:0,behavior:'instant'});
+    measureSections();
+    saveReading();
+  } else if(checkpoint) restoreReading(checkpoint);
+  else if(initial>=0 && (!returning || history.scrollRestoration==='manual')) {
+    applyImages(scenes[initial]);
+    window.scrollTo({top:sectionTop(initial),behavior:'instant'});
+  }
+  observeReadingPosition();
+}
+function openDialog(id,trigger=document.activeElement){
+  if(id==='map'){location.assign('pages.html?view=map');return;}
+  const d=document.getElementById(id+'-dialog');if(!d||d.open)return;
+  const current=$('dialog[open]');
+  applyImages(d);
+  if(current){dialogTrail.push({dialog:current,focus:trigger,scrollTop:current.scrollTop});current.close();}
+  else {dialogTrail=[];dialogOrigin=trigger?.closest('.nav-shelf')?.parentElement.firstElementChild || trigger;}
+  updateDialogBack(d);d.showModal();
+  if(id==='search'){renderSearch($('#search-input').value);$('#search-input').focus({preventScroll:true});}
+}
+const assetTitles=new Map([...museums,...posters,...artifacts,['news-museum','庐山博物馆'],['temporary-exhibition','临展空间'],['stage-3','数字文物'],['model-0020','数字文物'],['model-2198','数字文物']]);
+const objectNotes = {
+  'stage-3': {
+    zh: ['花口青釉器', '器口外撇，瓣状的口沿围出一个开阔的内膛。外壁有向上翻卷的浮饰，内外都覆着淡青色的釉。口沿附近的褐色开片清晰可见。'],
+    en: ['Pale green vessel with a scalloped rim', 'A broad, scalloped mouth opens onto a deep interior. Curled ornaments stand out from the outer wall. Pale green glaze covers both sides, with a network of brown lines visible near the lip.']
+  },
+  'model-0020': {
+    zh: ['素白敞口器', '素白的器壁从口沿向下折收，底部由短足承托。细看外壁，可见略微凸起的纹饰。'],
+    en: ['White vessel with a flared mouth', 'The white sides narrow sharply below a broad lip and stand on short feet. A faint raised motif can be seen on the outer wall.']
+  },
+  'model-2198': {
+    zh: ['放射状纪念章', '章面四周伸出一圈长短相间的尖芒。中央的浮雕外环绕文字，下方可见两颗五角星。'],
+    en: ['Starburst medal', 'Long and short rays alternate around the edge. A band of raised lettering surrounds the central relief, with two five-pointed stars below.']
+  }
+};
+function showObjectNote(asset) {
+  const record = scanRecords.get(asset);
+  if (record) {
+    const copy = $('#detail-copy');
+    copy.hidden = false;
+    const note = document.createElement('span');
+    note.textContent = record.description;
+    const source = document.createElement('small');
+    source.className = 'scan-source';
+    source.textContent = record.era + ' · ' + record.source;
+    copy.replaceChildren(note,source);
+    return;
+  }
+  const note = objectNotes[asset]?.[language === 'en' ? 'en' : 'zh'];
+  const copy = $('#detail-copy');
+  copy.hidden = !note;
+  copy.textContent = note ? note[1] : '';
+  if (note) {
+    $('#detail-image').alt = note[0];
+    $('#detail-title').textContent = note[0];
+  }
+}
+
+function detail(a,keepGroup=false){
+  if (digitalModels.has(a)) { location.href = modelUrl(digitalModels.get(a)); return; }
+
+  const isModel=/stage-|model-/.test(a);
+  if(!keepGroup){detailGroup=museums.some(x=>x[0]===a)?museums.map(x=>x[0]):posters.some(x=>x[0]===a)?posters.map(x=>x[0]):artifacts.some(x=>x[0]===a)?artifacts.filter(([key])=>{
+    const filter = $('#collection .collection-filters [aria-pressed="true"]');
+    if (scene !== sceneNumber('collection') || !filter || filter.dataset.kind === 'all' || $('#search-dialog').open) return true;
+    return $('#artifact-grid [data-detail="'+key+'"]').dataset.kind === filter.dataset.kind;
+  }).map(x=>x[0]):isModel?overview.map(item=>item[0]):[a];detailIndex=detailGroup.indexOf(a);}
+  $('#detail-title').textContent=assetTitles.get(a)||'馆藏文物';$('#detail-image').src=ASSETS[a];$('#detail-image').alt=assetTitles.get(a)||'馆藏文物';$('#detail-shell').classList.toggle('model',isModel);showObjectNote(a);$('.detail-controls').hidden=detailGroup.length<2;if(!$('#detail-dialog').open)openDialog('detail');
+}
+function article(title){
+  const item=articleIndex.get(title);if(!item)return;
+  $('#text-title').textContent=title;
+  const summary=document.createElement('p');summary.textContent=item.summary;
+  const source=document.createElement('a');source.className='plain-action';source.href=item.url;
+  source.target='_blank';source.rel='noopener';source.textContent='阅读原文 ↗';
+  $('#text-body').replaceChildren(summary,source);openDialog('text');
+}
+function setLanguage(lang){try{sessionStorage.setItem('lushan-language',lang);}catch{}language=lang;document.documentElement.lang=lang==='en'?'en':'zh-CN';$$('[data-zh]').forEach(el=>el.innerHTML=el.dataset[lang]);$$('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));updateChrome();}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a');if(!b)return;
+  if(b.classList.contains('close-dialog')){returnFromDialog();return;}
+  if(b.dataset.go!==undefined){const next=sceneNumber(b.dataset.go);if(next>=0)go(next);return;}
+  if (b.dataset.scanPhoto) {
+    detailGroup = Array.from(scanRecords.keys());
+    detailIndex = detailGroup.indexOf(b.dataset.scanPhoto);
+    b.focus({preventScroll:true});
+    detail(b.dataset.scanPhoto,true);
+    return;
+  }
+  if(b.dataset.feature==='scroll') {
+    const image = document.createElement('img');
+    image.src = ASSETS['hero-art']; image.alt = '《五百罗汉图》人物局部';
+    const link = document.createElement('a');
+    link.href = $('.feature-story').href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    link.className = 'plain-action'; link.textContent = language==='en' ? 'Read the feature ↗' : '阅读专题报道 ↗';
+    $('#text-title').textContent = language==='en' ? 'Five Hundred Arhats' : '许从龙《五百罗汉图》';
+    $('#text-body').replaceChildren(image,link);
+    openDialog('text',b);
+    return;
+  }
+  if(b.dataset.open){openDialog(b.dataset.open,b);return;}if(b.dataset.detail){detail(b.dataset.detail);return;}if(b.dataset.article){article(b.dataset.article);return;}
+  if(b.dataset.edu){$('#education-img').src=ASSETS[b.dataset.edu];$$('[data-edu]').forEach(el=>el.classList.toggle('selected',el===b));return;}if(b.dataset.lang)setLanguage(b.dataset.lang);
+});
+$('#detail-prev').addEventListener('click',()=>{detailIndex=(detailIndex-1+detailGroup.length)%detailGroup.length;detail(detailGroup[detailIndex],true);});
+$('#detail-next').addEventListener('click',()=>{detailIndex=(detailIndex+1)%detailGroup.length;detail(detailGroup[detailIndex],true);});
+$$('dialog').forEach(d=>{
+  d.addEventListener('cancel',e=>{e.preventDefault();returnFromDialog();});
+  d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)returnFromDialog();}});
+});
+const searchItems=[...scenes.map((s,i)=>({title:s.dataset.title,category:'首页章节',go:i})),...museums.map(([a,t])=>({title:t,category:'馆群',asset:a})),...posters.map(([a,t])=>({title:t,category:'展览',asset:a})),...artifacts.map(([a,t])=>({title:t,keywords:scanRecords.get(a)?.code || '',category:'馆藏',asset:a})),...overview.map(([a,t])=>({title:t,category:'数字馆藏',asset:a,keywords:digitalModels.get(a)?.id})),{title:'五百罗汉图',category:'馆藏书画',feature:true},...[...articleIndex.keys()].map(title=>({title,category:'资讯与公告',article:true}))];
+function renderSearch(query){const box=$('#search-results');box.innerHTML='';const q=query.trim().toLowerCase();const found=searchItems.filter(x=>!q||(x.title+' '+(x.keywords || '')).toLowerCase().includes(q)).slice(0,q?30:9);found.forEach(x=>{const b=document.createElement(x.href?'a':'button');if(x.href)b.href=x.href;b.className='search-result';const t=document.createElement('span');t.textContent=x.title;const c=document.createElement('small');c.textContent=x.category;b.append(t,c);if(x.asset)b.dataset.detail=x.asset;else if(x.feature)b.dataset.feature='scroll';else if(x.article)b.dataset.article=x.title;else b.dataset.go=x.go;box.append(b);});if(!found.length){const p=document.createElement('p');p.textContent='没有找到相关内容。试试“馆群”“展览”或“文物”。';box.append(p);}}
+$('#search-input').addEventListener('input',e=>renderSearch(e.target.value));
+let orbitDrag = null;
+presentation.addEventListener('pointerdown', e => {
+  if (!inspectionAvailable() || !artifactEngine?.orbitBy || !e.isPrimary || e.button !== 0 || e.target !== artifactCanvas) return;
+  orbitDrag = {id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,kind:e.pointerType,active:false};
+});
+presentation.addEventListener('pointermove', e => {
+  if (!orbitDrag || e.pointerId !== orbitDrag.id) return;
+  if (!inspectionAvailable()) { orbitDrag = null; return; }
+  const dx = e.clientX-orbitDrag.x, dy = e.clientY-orbitDrag.y;
+  if (!orbitDrag.active) {
+    if (orbitDrag.kind === 'touch') {
+      if (Math.abs(dy)>7 && Math.abs(dy)>Math.abs(dx)*1.18) { orbitDrag=null; return; }
+      if (Math.abs(dx)<8 || Math.abs(dx)<=Math.abs(dy)*1.18) return;
+    } else if (Math.hypot(dx,dy)<5) return;
+    orbitDrag.active = true;
+    artifactCanvas.setPointerCapture(e.pointerId);
+  }
+  const gain = Math.PI / Math.max(220, Math.min(innerWidth, innerHeight)*.72);
+  const yaw = (e.clientX - orbitDrag.lastX)*gain;
+  const pitch = -(e.clientY - orbitDrag.lastY)*gain*.72;
+  orbitDrag.lastX = e.clientX; orbitDrag.lastY = e.clientY;
+  artifactEngine?.orbitBy?.(yaw,pitch);
+});
+function endOrbit(e) { if (orbitDrag?.id === e.pointerId) orbitDrag = null; }
+window.addEventListener('pointerup', endOrbit);
+window.addEventListener('pointercancel', endOrbit);
+presentation.addEventListener('lostpointercapture', endOrbit);
+presentation.addEventListener('keydown', e => {
+  if (!inspectionAvailable() || !artifactEngine?.orbitBy || $('dialog[open]')) return;
+  if (e.key==='ArrowLeft'||e.key==='ArrowRight') {
+    e.preventDefault();
+    const direction=e.key==='ArrowLeft'?-1:1;
+    if(e.shiftKey) artifactEngine?.orbitBy?.(0,direction*.10);
+    else artifactEngine?.orbitBy?.(direction*.15,0);
+  }
+});
+
+function mountStageInscriptions() {
+  const lines=stageExhibit.cues;
+  const root=document.createElement('div');
+  root.className='artifact-inscription';root.hidden=true;root.setAttribute('role','region');
+  const canvas=document.createElement('canvas');
+  canvas.className='inscription-dust';canvas.setAttribute('aria-hidden','true');
+  const cues=lines.map(line=>{
+    const block=document.createElement('div'),title=document.createElement('h2'),body=document.createElement('p');
+    block.className='inscription-cue';block.dataset.cue=line.id;block.setAttribute('aria-hidden','true');
+    block.append(title,body);root.append(block);
+    return {...line,element:title,body,block,origin:{x:0,y:0}};
+  });
+  root.append(canvas);presentation.append(root);
+  const dust=window.mountInscriptionDust?.(canvas);
+  const motionPref=matchMedia('(prefers-reduced-motion: reduce)');
+  let active=false, lang='', lastP=0, shown=null, needsLayout=true;
+  const smooth = (a,b,x) => {const t=clamp((x-a)/(b-a));return t*t*(3-2*t);};
+  function setLanguage() {
+    lang=language;
+    root.setAttribute('aria-label',lang==='en'?'Object study: '+stageExhibit.title.en:stageExhibit.title.zh+'解读');
+    for(const cue of cues){
+      [cue.element.textContent,cue.body.textContent]=cue[lang==='en'?'en':'zh'];
+      if(cue.id==='cloud') cue.element.dataset.object=stageExhibit.title[lang==='en'?'en':'zh'];
+    }
+    syncInspection();
+    needsLayout=true;
+  }
+  function measure() {
+    const w=root.clientWidth,h=root.clientHeight,wide=w>=540 && w/h>=1.2;
+    const origins=wide?[[.53,.52],[.55,.40],[.48,.44],[.5,.5]]:[[.48,.44],[.54,.57],[.55,.49],[.5,.5]];
+    cues.forEach((cue,i)=>{cue.origin.x=origins[i][0]*w;cue.origin.y=origins[i][1]*h;});
+    dust?.invalidate();needsLayout=false;
+  }
+  function paint(p) {
+    if (lang!==language) setLanguage();
+    if (!active || document.hidden) return;
+    lastP=p;
+    if(root.hidden){root.hidden=false;needsLayout=true;}
+    if(needsLayout)measure();
+    let best=.02;shown=null;
+    for(const cue of cues) {
+      const [a,b]=cue.enter,[c,d]=cue.exit;
+      const ink=smooth(a+(b-a)*.54,b,p)*(1-smooth(c,c+(d-c)*.57,p));
+      const copy=smooth(a+(b-a)*.62,b,p)*(1-smooth(c,c+(d-c)*.55,p));
+      cue.element.style.opacity=String(ink);
+      cue.body.style.opacity=String(copy);
+      if(ink>best){best=ink;shown=cue.id;}
+    }
+    for(const cue of cues)cue.block.setAttribute('aria-hidden',String(cue.id!==shown));
+    dust?.render(p,cues,motionPref.matches);
+  }
+  function setActive(value) {
+    if (active===value) return;
+    active=value;
+    if (!active){root.hidden=true;shown=null;dust?.clear();}
+  }
+  function invalidate(){needsLayout=true;paint(progress);}
+  new MutationObserver(invalidate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  window.addEventListener('resize',invalidate);
+  document.fonts?.ready.then(invalidate);
+  return {
+    paint,invalidate,setActive,
+    status:()=>({active:active&&!root.hidden,cue:shown,progress:lastP,dust:dust?.getStatus()||null})
+  };
+}
+const stageInscriptions=mountStageInscriptions();
+
+initArtifact();
+updateChrome();
+document.addEventListener('DOMContentLoaded',startReading,{once:true});
+window.previewState=()=>({scene,progress,artifactJourney,artifactPlayback:{driver:'scroll',modelId:stageRecord.id,complete:progress>=1},artifactPhase:digitalStage.dataset.phase,activeScene:scenes[scene].id,language,rendererState,inscription:stageInscriptions.status(),engine:artifactEngine?.getStatus?.()||{mode:rendererState,progress,presentationActive:artifactVisible,detailView},dialog:$('dialog[open]')?.id||null});
+
+</script>
+<script>
+(() => {
+  const isEnglish = () => document.documentElement.lang === "en";
+  const collections = [
+    ["overview-grid","数字馆藏"], ["museum-grid","馆群"], ["artifact-grid","馆藏文物"]
+  ];
+  function arrow(direction) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 28 20");
+    svg.setAttribute("aria-hidden","true");
+    const path = document.createElementNS(svg.namespaceURI,"path");
+    path.setAttribute("d",direction < 0 ? "M26 10H3m7-6-7 6 7 6" : "M2 10h23m-7-6 7 6-7 6");
+    path.setAttribute("fill","none");
+    path.setAttribute("stroke","currentColor");
+    path.setAttribute("stroke-width","1.3");
+    svg.append(path);return svg;
+  }
+  for(const [id,label] of collections) {
+    const grid = document.getElementById(id);
+    if (!grid || !grid.children.length) continue;
+    grid.classList.add("paged-catalog");
+    const allCards = [...grid.children];
+    let cards = allCards;
+    const pager = document.createElement("div");
+    pager.className="gallery-pager";pager.setAttribute("role","group");
+    pager.setAttribute("aria-label",label+"翻页");
+    const previous=document.createElement("button");
+    const next=document.createElement("button");
+    const range=document.createElement("span");
+    range.className="gallery-range";range.setAttribute("aria-live","polite");
+    for(const [button,dir] of [[previous,-1],[next,1]]) {
+      button.type="button";
+      button.setAttribute("aria-controls",id);
+      button.append(arrow(dir));
+    }
+    pager.append(previous,range,next);
+    grid.after(pager);
+    let first=0,size=0;
+    function show(target) {
+      size=(id==='artifact-grid' || id==='overview-grid') ? Math.max(1,cards.length) : Math.max(1,parseInt(getComputedStyle(grid).getPropertyValue('--per-page'),10)||3);
+      const pages=Math.ceil(cards.length/size);
+      const current=Math.max(0,Math.min(pages-1,Math.floor(target/size)));
+      first=current*size;
+      cards.forEach((card,index)=>{
+        const slot=index-first;
+        card.hidden=slot<0||slot>=size;
+        if(!card.hidden) {
+          card.dataset.slot=String(slot);
+          card.style.setProperty("--delay",String(slot*80)+"ms");
+        }
+      });
+      range.textContent=String(current+1).padStart(2,"0")+" / "+String(pages).padStart(2,"0");
+      previous.disabled=current===0;next.disabled=current===pages-1;
+      previous.setAttribute("aria-label",isEnglish()?"Previous group":"上一组"+label);
+      next.setAttribute("aria-label",isEnglish()?"Next group":"下一组"+label);
+      pager.hidden=pages<=1;
+    }
+    function turn(direction) {
+      const target=first+direction*size;
+      if(target<0 || target>=cards.length)return;
+      grid.classList.add("browsing-cards");
+      show(target);
+      if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+        grid.getAnimations().forEach(animation=>animation.cancel());
+        grid.animate([
+          {opacity:.75,transform:"translateX("+direction*18+"px)"},
+          {opacity:1,transform:"translateX(0)"}
+        ],{duration:280,easing:"cubic-bezier(.22,.7,.18,1)"});
+      }
+    }
+    previous.addEventListener("click",()=>turn(-1));
+    next.addEventListener("click",()=>turn(1));
+    if(id==="museum-grid" || id==="artifact-grid"){
+      let start=null;
+      let blockClickUntil=0;
+      grid.addEventListener("pointerdown",e=>{
+        if(!e.isPrimary || e.pointerType==="mouse")return;
+        start={id:e.pointerId,x:e.clientX,y:e.clientY};
+        blockClickUntil=0;
+      });
+      grid.addEventListener("pointercancel",()=>{start=null;});
+      grid.addEventListener("pointerup",e=>{
+        if(!start || e.pointerId!==start.id)return;
+        const dx=e.clientX-start.x, dy=e.clientY-start.y;
+        start=null;
+        if(Math.abs(dx)<36 || Math.abs(dx)<Math.abs(dy)*1.4)return;
+        blockClickUntil=performance.now()+400;
+        turn(dx<0?1:-1);
+      });
+      grid.addEventListener("click",e=>{
+        if(e.detail && performance.now()<blockClickUntil){
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },true);
+      window.addEventListener("museum:scenechange",()=>grid.classList.remove("browsing-cards"));
+    }
+    let queued=0;
+    window.addEventListener("resize",()=>{
+      cancelAnimationFrame(queued);
+      queued=requestAnimationFrame(()=>show(first));
+    });
+    new MutationObserver(()=>show(first)).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+    if(id==="artifact-grid"){
+      const pottery=new Set(["artifact-birds","artifact-plate","artifact-square-bowl","artifact-red-vase","artifact-floral-vase","artifact-green-jar"]);
+      const works=new Set(["artifact-book","artifact-scroll-figures","artifact-scroll-landscape","artifact-scroll-plum"]);
+      const categories=[["all","全部","All"],["ceramics","陶瓷","Ceramics"],["works","书画","Works on paper"],["other","杂项","Other"]];
+      for(const card of allCards){
+        const key=card.dataset.detail;
+        card.dataset.kind=scanRecords.get(key)?.category || (pottery.has(key)?"ceramics":works.has(key)?"works":"other");
+        const [,zh,en]=categories.find(([kind])=>kind===card.dataset.kind);
+        const category=document.createElement("small");
+        category.className="plate-category";
+        category.dataset.zh=zh;category.dataset.en=en;category.textContent=zh;
+        card.append(category);
+      }
+      const filters=document.createElement("div");
+      filters.className="collection-filters";filters.setAttribute("role","group");
+      filters.setAttribute("aria-label","馆藏类别");
+      for(const [key,zh,en] of categories){
+        const button=document.createElement("button");button.type="button";
+        button.dataset.kind=key;button.dataset.zh=zh;button.dataset.en=en;button.textContent=zh;
+        button.setAttribute("aria-controls",id);
+        button.setAttribute("aria-pressed",String(key==="all"));
+        button.addEventListener("click",()=>{
+          allCards.forEach(card=>{card.hidden=true;});
+          cards=key==="all"?allCards:allCards.filter(card=>card.dataset.kind===key);
+          for(const choice of filters.children)choice.setAttribute("aria-pressed",String(choice===button));
+          show(0);
+        });
+        filters.append(button);
+      }
+      const heading=document.querySelector("#collection .section-heading");
+      heading.insertBefore(filters,heading.querySelector(".plain-action"));
+    }
+    show(0);
+  }
+  const panel=document.querySelector("#news .notices");
+  const news=document.querySelector("#news-list");
+  const notices=document.querySelector("#notice-list");
+  if(panel && news && notices) {
+    panel.querySelector("h3")?.remove();
+    const tabs=document.createElement("div");
+    tabs.className="news-tabs";tabs.setAttribute("role","tablist");
+    tabs.setAttribute("aria-label","资讯分类");
+    panel.prepend(tabs);panel.append(news);
+    [notices,news].forEach(el=>el.setAttribute("role","tabpanel"));
+    const buttons=[];
+    function activate(idx,focus=false) {
+      [notices,news].forEach((content,j)=>{
+        content.hidden=idx!==j;
+        buttons[j].tabIndex=idx===j?0:-1;
+        buttons[j].setAttribute("aria-selected",String(idx===j));
+      });
+      if(focus)buttons[idx].focus();
+    }
+    [["通知公告","Notices",notices],["馆内动态","Museum news",news]].forEach(([cn,en,content],idx)=>{
+      const b=document.createElement("button");b.type="button";b.dataset.zh=cn;b.dataset.en=en;
+      b.textContent=isEnglish()?en:cn;b.id=content.id+"-tab";b.setAttribute("role","tab");
+      b.setAttribute("aria-controls",content.id);content.setAttribute("aria-labelledby",b.id);
+      b.addEventListener("click",()=>activate(idx));
+      b.addEventListener("keydown",event=>{
+        if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;
+        event.preventDefault();event.stopPropagation();activate(1-idx,true);
+      });
+      buttons.push(b);tabs.append(b);
+    });
+    activate(0);
+  }
+  // Let each heading and its artwork have the full attention of the reader.
+  document.querySelectorAll(".section-heading > div > p, #temporary .temporary-content p, #hero .hero-bottom > p").forEach(el=>el.remove());
+})();
+
+(() => {
+  'use strict';
+  const rail=document.getElementById('poster-grid');
+  const section=document.getElementById('permanent');
+  if(!rail||!section||rail.dataset.continuousGallery==='ready')return;
+  rail.dataset.continuousGallery='ready';
+  const cards=[...rail.querySelectorAll('.poster-button')];
+  cards.forEach(card=>{card.hidden=false;card.removeAttribute('data-slot');card.querySelectorAll('img').forEach(img=>img.draggable=false);});
+  rail.classList.remove('paged-catalog');rail.classList.add('permanent-rail');
+  if(rail.nextElementSibling?.classList.contains('gallery-pager'))rail.nextElementSibling.remove();
+  rail.tabIndex=0;rail.setAttribute('role','region');rail.setAttribute('aria-label','常设展览海报');
+  const gallery=document.createElement('div');gallery.className='permanent-gallery';rail.before(gallery);gallery.append(rail);
+  const positionWrap=document.createElement('div');positionWrap.className='permanent-position-wrap';
+  const position=document.createElement('input');position.type='range';position.className='permanent-position';position.min='0';position.max='1';position.step='1';position.value='0';position.setAttribute('aria-label','常设展览浏览位置');position.setAttribute('aria-controls',rail.id);
+  positionWrap.append(position);gallery.append(positionWrap);
+  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const max=()=>Math.max(0,rail.scrollWidth-rail.clientWidth);
+  const clamp=(value,min=0,maximum=max())=>Math.max(min,Math.min(maximum,value));
+  let drag=null,suppressClickUntil=0,frame=0;
+  function update(){
+    const limit=max(),value=clamp(rail.scrollLeft),percent=limit?Math.round(value/limit*100):0;
+    position.max=String(limit||1);position.value=String(value);position.disabled=limit<1;
+    position.style.setProperty('--rail-ratio',percent+'%');
+    const english=document.documentElement.lang==='en';
+    position.setAttribute('aria-label',english?'Permanent exhibition scroll position':'常设展览浏览位置');
+    position.setAttribute('aria-valuetext',english?percent+'% through the exhibitions':'展览浏览进度 '+percent+'%');
+    rail.setAttribute('aria-label',english?'Permanent exhibition posters':'常设展览海报');
+  }
+  function requestUpdate(){if(frame)return;frame=requestAnimationFrame(()=>{frame=0;update();});}
+  function setPosition(value,behavior='auto'){rail.scrollTo({left:clamp(value),behavior:reduced()?'auto':behavior});requestUpdate();}
+  rail.addEventListener('scroll',requestUpdate,{passive:true});
+  position.addEventListener('input',()=>setPosition(Number(position.value)));
+  position.addEventListener('keydown',event=>{
+    const amount=max()/100;let value=null;
+    if(event.key==='ArrowLeft'||event.key==='ArrowDown')value=rail.scrollLeft-amount;
+    if(event.key==='ArrowRight'||event.key==='ArrowUp')value=rail.scrollLeft+amount;
+    if(event.key==='Home')value=0;if(event.key==='End')value=max();
+    if(event.key==='PageDown')value=rail.scrollLeft+max()*.15;if(event.key==='PageUp')value=rail.scrollLeft-max()*.15;
+    if(value!==null){event.preventDefault();event.stopPropagation();setPosition(value);}
+  });
+  function reveal(card,behavior='smooth'){
+    const viewport=rail.getBoundingClientRect(),rect=card.getBoundingClientRect(),inset=5;
+    if(rect.left<viewport.left+inset)setPosition(rail.scrollLeft+rect.left-viewport.left-inset,behavior);
+    else if(rect.right>viewport.right-inset)setPosition(rail.scrollLeft+rect.right-viewport.right+inset,behavior);
+  }
+  rail.addEventListener('focusin',event=>{if(drag)return;const card=event.target.closest('.poster-button');if(card)reveal(card);});
+  rail.addEventListener('keydown',event=>{
+    const card=event.target.closest('.poster-button');
+    let next=null;
+    if(event.key==='Home')next=cards[0];if(event.key==='End')next=cards.at(-1);
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+      const direction=event.key==='ArrowLeft'?-1:1;
+      if(card)next=cards[clamp(cards.indexOf(card)+direction,0,cards.length-1)];
+      else{event.preventDefault();event.stopPropagation();setPosition(rail.scrollLeft+direction*Math.min(rail.clientWidth*.35,320),'smooth');return;}
+    }
+    if(next){event.preventDefault();event.stopPropagation();next.focus({preventScroll:true});reveal(next);}
+  });
+  rail.addEventListener('pointerdown',event=>{
+    if(event.pointerType!=='mouse'||event.button!==0||document.querySelector('dialog[open]'))return;
+    suppressClickUntil=0;drag={id:event.pointerId,startX:event.clientX,startY:event.clientY,startLeft:rail.scrollLeft,moved:false};
+  });
+  document.addEventListener('pointermove',event=>{
+    if(!drag||event.pointerId!==drag.id)return;
+    const distance=event.clientX-drag.startX,vertical=event.clientY-drag.startY;
+    if(!drag.moved&&Math.abs(distance)>6&&Math.abs(distance)>Math.abs(vertical)*.7){
+      drag.moved=true;rail.classList.add('is-dragging');try{rail.setPointerCapture(event.pointerId);}catch(error){}
+    }
+    if(drag.moved){event.preventDefault();setPosition(drag.startLeft-distance);}
+  },{passive:false});
+  function finishDrag(event){
+    if(!drag||event.pointerId!==drag.id)return;
+    if(drag.moved)suppressClickUntil=performance.now()+350;
+    const id=drag.id;drag=null;rail.classList.remove('is-dragging');
+    try{if(rail.hasPointerCapture(id))rail.releasePointerCapture(id);}catch(error){}
+  }
+  document.addEventListener('pointerup',finishDrag);
+  document.addEventListener('pointercancel',finishDrag);
+  rail.addEventListener('lostpointercapture',event=>{if(drag?.id===event.pointerId)finishDrag(event);});
+  rail.addEventListener('click',event=>{
+    if(performance.now()<suppressClickUntil){event.preventDefault();event.stopImmediatePropagation();}
+  },true);
+  rail.addEventListener('dragstart',event=>event.preventDefault());
+  window.addEventListener('museum:scenechange',event=>{if(event.detail?.id==='permanent')requestUpdate();});
+  new ResizeObserver(requestUpdate).observe(rail);
+  new MutationObserver(requestUpdate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  window.permanentGallery={getState(){return {position:rail.scrollLeft,max:max(),ratio:max()?rail.scrollLeft/max():0,posters:cards.length};},scrollTo:setPosition};
+  update();
+})();
+
+(() => {
+  'use strict';
+  const root=document;
+  const assets=typeof ASSETS==='object'?ASSETS:(window.ASSETS||{});
+  const paths={
+    ticket:'M4 8h24v6a3 3 0 0 0 0 6v6H4v-6a3 3 0 0 0 0-6V8Zm15 2v3m0 4v3m0 3v1',
+    clock:'M28 16a12 12 0 1 1-24 0 12 12 0 0 1 24 0Zm-12-7v8h6',
+    map:'M25 13c0 7-9 16-9 16S7 20 7 13a9 9 0 1 1 18 0Zm-5 0a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+    book:'M3 7c5-2 9-1 13 2 4-3 8-4 13-2v19c-5-2-9-1-13 2-4-3-8-4-13-2V7Zm13 2v19',
+    people:'M21 10a5 5 0 1 1-10 0 5 5 0 0 1 10 0Zm-14 18v-3a9 9 0 0 1 18 0v3M5 8a4 4 0 0 0 0 8m22-8a4 4 0 0 1 0 8M2 27v-4a6 6 0 0 1 4-6m24 10v-4a6 6 0 0 0-4-6',
+    phone:'M5 17v-3a11 11 0 0 1 22 0v3M5 15H3v10h5V15H5Zm22 0h2v10h-5V15h3Zm0 10c0 4-3 5-8 5h-3'
+  };
+  root.querySelectorAll('[data-arrival-icon]').forEach(el=>{
+    const key=el.dataset.arrivalIcon;if(!paths[key])return;
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 32 34');svg.setAttribute('aria-hidden','true');
+    const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',paths[key]);svg.append(path);el.append(svg);
+  });
+  root.querySelectorAll('#hero .arrival-service').forEach((el,i)=>el.style.setProperty('--arrival-delay',i*65+'ms'));
+  const info={hours:'09:00–17:00',days:'周二至周日开放，周一闭馆',holiday:'节假日安排以馆方公告为准',address:'中八路6号',phone:'0792-8281331',reservationUrl:'https://www.lushanmuseum.cn/service.asp?id=517',noticeUrl:'https://lushanmuseum.cn/service.asp?id=101',groupText:'团体接待与讲解咨询'};
+  function apply(values){
+    Object.assign(info,values||{});
+    root.querySelectorAll('[data-visit-value]').forEach(el=>{const key=el.dataset.visitValue;if(info[key]!==undefined)el.textContent=info[key];});
+    root.querySelectorAll('[data-visit-link="reservation"]').forEach(el=>el.href=info.reservationUrl);
+    root.querySelectorAll('[data-visit-link="notice"]').forEach(el=>el.href=info.noticeUrl);
+    root.querySelectorAll('[data-visit-link="phone"]').forEach(el=>{el.href='tel:'+String(info.phone).replace(/[^+\d]/g,'');el.setAttribute('aria-label','咨询电话 '+info.phone);});
+  }
+  window.updateVisitServiceInfo=apply;apply(window.VISIT_SERVICE_INFO||{});
+})();
+
+</script>
+<script id="museum-photo-upgrade-script">
+
+(() => {
+  const assets = typeof ASSETS==='object' ? ASSETS : window.ASSETS;
+  if(!assets) return;
+  const main = {"visit-hall": {"file": "prologue-real", "alt": "庐山博物馆序厅实景，山水长卷与两侧陈列", "label": "序厅 · 实景"}, "temporary-exhibition": {"file": "temporary-render", "alt": "庐山博物馆临展空间设计效果图，中央展柜与两侧陈列", "label": "临展空间 · 设计效果图"}, "temporary-real": {"file": "temporary-real", "alt": "庐山博物馆临展空间实景，中央展柜与两侧陈列", "label": "临展空间 · 实景"}};
+  const detailPhotos = {"poster-prologue": {"asset": "visit-hall-2200", "title": "序厅", "kind": "real"}, "poster-landscape": {"asset": "pdf-photo-landscape", "title": "奇秀匡庐", "kind": "real"}, "poster-peaks": {"asset": "pdf-photo-peaks", "title": "云锁高峰", "kind": "real"}, "poster-origins": {"asset": "pdf-photo-origins", "title": "绝世而立", "kind": "real"}, "poster-stars": {"asset": "pdf-photo-stars", "title": "星耀匡阜", "kind": "real"}, "poster-contest": {"asset": "pdf-photo-contest", "title": "重峦竞胜", "kind": "real"}, "poster-luyue": {"asset": "pdf-photo-luyue", "title": "庐岳之崇", "kind": "real"}, "poster-exchange": {"asset": "pdf-photo-exchange", "title": "中西汇通", "kind": "real"}, "poster-new-era": {"asset": "pdf-photo-new-era", "title": "庐蠡新歌", "kind": "real"}, "temporary-exhibition": {"asset": "temporary-exhibition-2200", "title": "临展空间", "kind": "render"}, "temporary-real": {"asset": "temporary-real-2200", "title": "临展空间", "kind": "real-temporary"}};
+  detailPhotos['poster-prologue'].thumbnail = 'visit-hall-720';
+  window.museumGalleryPhotos = detailPhotos;
+  const english = () => document.documentElement.lang.toLowerCase().startsWith('en');
+  const temporary=document.querySelector('#temporary .temporary-image')?.closest('button');
+  if(temporary){
+    let pair=document.querySelector('#temporary .temporary-real-pair');
+    if(!pair){
+      pair=document.createElement('figure');pair.className='temporary-real-pair';
+      pair.innerHTML='<button data-detail="temporary-real" aria-label="查看临展空间实景"><img data-asset="temporary-real" loading="lazy" alt=""></button><figcaption data-zh="临展空间 · 实景" data-en="Temporary gallery · Gallery view">临展空间 · 实景</figcaption>';
+      temporary.after(pair);
+    }
+    const action=document.querySelector('#temporary .temporary-content [data-detail]');
+    if(action){action.dataset.detail='temporary-real';action.dataset.zh='查看对应实景';action.dataset.en='View the gallery';action.textContent=english()?action.dataset.en:action.dataset.zh;}
+  }
+  Object.entries(main).forEach(([key,meta])=>{
+    document.querySelectorAll('img[data-asset="'+key+'"]').forEach(img=>{
+      img.classList.add('pdf-photo-main');
+      img.alt=meta.alt;img.decoding='async';
+      img.dataset.srcset=assets[key+'-720']+' 720w, '+assets[key]+' 1280w, '+assets[key+'-2200']+' 2200w';
+      img.loading='lazy';
+      img.width=2200;
+      img.height=key==='temporary-exhibition'?1091:1126;
+      img.sizes=img.closest('#visit') ? '(max-width:900px) 64vw, 38vw' :
+        '(max-width:700px) 90vw, 52vw';
+      if(img.hasAttribute('src')) img.srcset=img.dataset.srcset;
+    });
+  });
+  const caption=document.querySelector('#visit .visit-hall figcaption');
+  if(caption){caption.dataset.zh='序厅 · 实景';caption.dataset.en='Prologue · Gallery view';caption.textContent=english()?caption.dataset.en:caption.dataset.zh;}
+  if(temporary){
+    temporary.setAttribute('aria-label',english()?'View temporary gallery design rendering':'查看临展空间设计效果图');
+    let note=document.querySelector('#temporary .photo-source-note');
+    if(!note){note=document.createElement('p');note.className='photo-source-note';temporary.after(note);}
+    note.dataset.zh='临展空间 · 设计效果图';note.dataset.en='Temporary gallery · Design rendering';
+    note.textContent=english()?note.dataset.en:note.dataset.zh;
+  }
+  function refreshDetail(key){
+    const info=detailPhotos[key],dialog=document.querySelector('#detail-dialog');
+    dialog?.classList.toggle('has-gallery-photo',!!info);
+    if(!info)return;
+    const img=document.querySelector('#detail-image');
+    img.src=assets[info.asset];img.decoding='async';
+    const real=info.kind.startsWith('real');
+    const label=real?(english()?'Gallery view':'展厅实景'):(english()?'Design rendering':'设计效果图');
+    img.alt=info.title+' · '+label;
+    document.querySelector('#detail-title').textContent=info.title+' · '+label;
+    document.querySelector('#detail-copy').textContent=real
+      ?(info.kind==='real-temporary'?(english()?'An interior view of the temporary gallery.':'临展空间的展厅实景。'):(english()?'An interior view of this permanent exhibition.':'同名常设展览的展厅实景。'))
+      :(english()?'Design rendering of the temporary gallery.':'临展空间设计效果图。');
+  }
+  if(typeof detail==='function'){
+    const originalDetail=detail;
+    detail=function(key,keepGroup=false){
+      originalDetail(key,keepGroup);
+      refreshDetail(key);
+      document.dispatchEvent(new CustomEvent('museum:detail',{detail:{key}}));
+    };
+  }
+  // The existing next/previous, close, search return and language handlers stay
+  // authoritative. Only the chosen photograph and its truthful label change.
+})();
+
+</script>
+<script>
+(() => {
+  function followMapLink() {
+    if(location.hash==='#map') location.replace('pages.html?view=map');
+  }
+  window.addEventListener('hashchange',followMapLink);
+  followMapLink();
+})();
+
+</script>
+
+<script src="assets/folios/folios.js"></script>
+<script src="assets/js/gallery-cards.js"></script>
+<script src="assets/js/home-reveal.js"></script>
+<script src="assets/js/digital-landing.js"></script>
+
+<script>
+(function(){
+  function restoreLanguage(){
+    try{
+      const requested=new URLSearchParams(location.search).get('lang');
+      const lang=requested||sessionStorage.getItem('lushan-language');
+      if((lang==='en'||lang==='zh')&&lang!==language)setLanguage(lang);
+    }catch{}
+  }
+  restoreLanguage();
+  window.addEventListener('pageshow',restoreLanguage);
+})();
+</script>
 </body></html>

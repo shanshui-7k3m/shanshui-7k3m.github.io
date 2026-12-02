@@ -1,0 +1,73 @@
+/* A gallery index, an embedded venue directory and a chapter of museum history
+   are peers. The page title, the object label and illustrated posters keep their
+   own display type. */
+#content :is(.mc-section-title, .about-copy h2, .about-notes h2, .vd-head h2,
+             .vd-bar h2, .vd-bar h3, .vl-contact h2) {
+  position: relative;
+  padding-inline-start: var(--museum-title-indent);
+  font: 500 var(--museum-section-size)/1.25 var(--museum-heading-font);
+  letter-spacing: var(--museum-heading-tracking);
+}
+#content :is(.mc-section-title, .about-copy h2, .about-notes h2, .vd-head h2,
+             .vd-bar h2, .vd-bar h3, .vl-contact h2)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: .625em;
+  width: var(--museum-mark-width);
+  height: var(--museum-mark-height);
+  background: var(--museum-heading-mark);
+  transform: translateY(-50%);
+}
+
+/* These headings name entries in a list, even when the card itself uses h2. */
+#content :is(.mc-card-caption strong, .mc-collection-links strong, .mc-exhibition-copy h2,
+             .mc-comparison-image strong, .vd-card strong, .vl-index strong,
+             .vl-rules summary, .vl-object figcaption strong, .reading-row h2) {
+  font: 500 var(--museum-card-size)/1.42 var(--museum-heading-font);
+  letter-spacing: .025em;
+}
+#content :is(.vl-edition-copy h2, .vl-question h2, .vd-current h3, .vd-current h4) {
+  font-family: var(--museum-heading-font);
+  font-size: var(--museum-subheading-size);
+  line-height: 1.3;
+}
+
+#content :is(.inside-heading p, .mc-heading p, .vl-heading > p, .vd-head p,
+             .mc-exhibition-copy > p, .mc-observe, .mc-note, .reading-row p,
+             .about-copy p, .history-list p, .vd-current p:not(.vd-address):not(.vd-location-note),
+             .vl-question .vl-feedback, .vl-edition-copy > p:not(.vl-type)) {
+  font-size: var(--museum-body-size);
+}
+
+.page-frame .crumbs,
+#content :is(.about-feature figcaption, .contact-panel small, .reading-kind, .reading-note time,
+             .mc-class, .mc-meta, .mc-fields, .mc-result-count, .mc-modal-kind,
+             .search-status, .site-results small,
+             .vd-card-address, .vd-address, .vd-location-note, .vd-card-area, .vd-area, .vd-count, .vd-sources,
+             .vl-figure figcaption, .vl-object small, .vl-index small, .vl-type,
+             .vl-guide-times dt, .vl-hours h2, .vl-guide-times h2) {
+  font-size: var(--museum-meta-size);
+}
+
+#content :is(.text-link, .ink-button, .read-label, .topic-nav a,
+             .mc-jump, .mc-exhibition-go, .mc-controls button, .mc-record-nav button,
+             .mc-modal-bar button, .mc-comparison-image figcaption span,
+             .vd-modes button, .vd-filter button, .vd-head nav a, .vd-current .vd-back,
+             .vl-link, .vl-primary, .vl-study-selector button) {
+  font-size: var(--museum-action-size);
+}
+
+.museum-model-page :is(.eyebrow, .meta, .source, .viewer-tools p, #load-state) {
+  font-size: var(--museum-meta-size);
+}
+.museum-model-page :is(#return, #reset) {
+  font-size: var(--museum-action-size);
+}
+
+html:lang(en) #content :is(.mc-card-caption strong, .mc-collection-links strong,
+                           .mc-exhibition-copy h2, .mc-comparison-image strong,
+                           .vd-card strong, .vl-index strong, .vl-rules summary,
+                           .vl-object figcaption strong, .reading-row h2) {
+  letter-spacing: normal;
+}

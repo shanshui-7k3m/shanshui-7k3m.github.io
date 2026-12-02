@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>庐山博物馆</title>
   <script>
-    const home = new URL('../', window.location.href);
-    home.search = window.location.search;
-    home.hash = window.location.hash;
+    const mapBookmark = window.location.hash.toLowerCase() === '#map';
+    const home = new URL(mapBookmark ? '../pages.html?view=map' : '../index.html', window.location.href);
+    if (!mapBookmark) {
+      home.search = window.location.search;
+      home.hash = window.location.hash;
+    }
     window.location.replace(home.href);
   </script>
   <noscript><meta http-equiv="refresh" content="0;url=../"></noscript>

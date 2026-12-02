@@ -1,0 +1,33 @@
+/* The stage and the first card share one visual owner throughout the handoff. */
+#viewport > #digital.artifact-in-flight { z-index: 2; overflow: clip visible; }
+#digital.artifact-in-flight .artifact-presentation { overflow: clip visible; }
+#digital.artifact-in-flight #artifact-canvas,
+#digital.artifact-in-flight.artifact-use-proxy .artifact-flight-proxy {
+  transform: var(--artifact-flight);
+  transform-origin: center;
+  pointer-events: none;
+}
+#digital .artifact-flight-proxy { display: none; }
+#digital .artifact-preview-frames > img:last-of-type,
+#digital .artifact-preview-frames noscript img {
+  inset: 0; width: 100%; height: 100%; max-width: 100%;
+  object-fit: contain; transform: none;
+}
+#digital .is-close .artifact-preview-frames > img:last-of-type { transform: translateY(15%) scale(1.6); }
+#digital.artifact-in-flight.artifact-use-proxy .artifact-flight-proxy {
+  position: absolute; inset: 0; display: block;
+  width: 100%; height: 100%; object-fit: contain; max-width: none;
+}
+#digital.artifact-use-proxy :is(#artifact-canvas,.artifact-preview-frames),
+#digital.artifact-in-flight :is(.artifact-inscription,.artifact-actions,.object-lens),
+#digital.artifact-shelved .artifact-presentation { visibility: hidden; }
+#digital.artifact-in-flight #artifact-canvas:focus-visible { outline: none; }
+#viewport > #overview.artifact-receiving { isolation: auto; }
+#overview.artifact-receiving > .scene-scroll { z-index: 3; }
+#overview .overview-card #overview-first-image { transform: none; }
+#overview .artifact-thumbnail { position: relative; display: block; }
+#overview .artifact-thumbnail canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none;
+}
+#overview .artifact-thumbnail.has-pose > img,
+#overview.artifact-receiving :is(#overview-first-image,.artifact-thumbnail canvas) { opacity: 0; }

@@ -1,0 +1,138 @@
+/* The section and its controls move with native document scrolling. The shorter
+   journey of the canvas leaves time to read the inscriptions as the object forms. */
+#viewport > #digital.scene {
+  --artifact-height: clamp(415px,70svh,780px);
+  --artifact-run: clamp(480px,74svh,840px);
+  display: block;
+  position: relative;
+  inset: auto;
+  height: calc(var(--artifact-height) + var(--artifact-run));
+  min-height: 0;
+  max-height: none;
+  width: 100%;
+  padding: 0;
+  overflow: visible;
+  transform: none;
+  background: transparent;
+  color: var(--folio-ink,#473c31);
+  opacity: 1;
+  visibility: visible;
+  touch-action: pan-y pinch-zoom;
+}
+#digital .lushan-scenery {
+  --scenery-opacity: .22;
+  mask-image: linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
+}
+#digital .lushan-scenery__mountains { height: 96%; object-position: 68% 35%; }
+@media (prefers-reduced-motion: no-preference) {
+  #viewport > #digital.scene { scroll-margin-top: calc(var(--museum-header-height) + 24.5vh); }
+}
+#digital .artifact-presentation {
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--flow-width) + 2 * var(--flow-gutter));
+  margin-inline: auto;
+  height: var(--artifact-height);
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+}
+#digital #artifact-canvas,.artifact-preview-frames {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  transform: none;
+  touch-action: pan-y pinch-zoom;
+}
+#digital #artifact-canvas { z-index: 1; opacity: 0; }
+#digital .has-artifact-engine #artifact-canvas { opacity: 1; }
+#digital #artifact-canvas:focus-visible { outline: 2px solid var(--folio-mark,#814436); outline-offset: -6px; }
+.artifact-preview-frames { z-index: 0; pointer-events: none; }
+.artifact-preview-frames img {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  height: min(107%,115vw);
+  width: auto;
+  max-width: none;
+  transform: translate(-50%,-50%);
+  opacity: 0;
+  user-select: none;
+}
+.artifact-preview-frames noscript img { opacity: 1; }
+#digital:not([data-motion="original"]) .artifact-preview-frames > img:not(:last-of-type) {
+  inset: 0; width: 100%; height: 100%; object-fit: contain; transform: none;
+}
+.has-artifact-engine .artifact-preview-frames { visibility: hidden; opacity: 0; }
+@media(prefers-reduced-motion:no-preference) {
+  #digital:not(.artifact-in-flight) .has-artifact-engine .artifact-preview-frames {
+    transition: opacity 150ms ease-out, visibility 0s 150ms;
+  }
+  #digital:not(.artifact-in-flight) .has-artifact-engine #artifact-canvas { transition: opacity 150ms ease-out; }
+}
+.is-close .artifact-preview-frames img:last-of-type { transform: translate(-50%,-35%) scale(1.6); }
+#digital .artifact-inscription { position: absolute; inset: 0; z-index: 2; height: 100%; }
+#digital .inscription-cue[data-cue="cloud"] h2::before {
+  content: attr(data-object);
+  position: absolute; left: 0; bottom: calc(100% + .4rem);
+  color: var(--caption-body); font: 500 12px/1.4 var(--serif);
+  letter-spacing: .045em;
+}
+#digital .inscription-cue[data-cue="complete"] { left: var(--flow-gutter); top: 17%; }
+#digital .artifact-actions {
+  position: absolute;
+  z-index: 4;
+  left: var(--flow-gutter,6%);
+  bottom: max(16px,env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+#digital .artifact-actions :is(button,a),#digital .object-lens {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  color: var(--folio-ink,#473c31);
+  font: 500 14px/1.4 var(--serif);
+  text-decoration: none;
+}
+#digital .artifact-actions :is(button,a):hover { text-decoration: underline; text-underline-offset: .3em; }
+#digital .object-lens {
+  position: absolute;
+  z-index: 4;
+  width: auto;
+  height: auto;
+  right: var(--flow-gutter,6%);
+  bottom: max(16px,env(safe-area-inset-bottom));
+  padding: 6px 15px;
+  border: 1px solid var(--folio-mark,#814436);
+  border-radius: 0;
+  color: var(--folio-mark,#814436);
+  background: color-mix(in srgb,var(--flow-paper,#f6f2e9) 88%,transparent);
+}
+#digital .object-lens[aria-pressed=true] { color: var(--flow-paper,#f6f2e9); background: var(--folio-mark,#814436); }
+#digital .artifact-actions [hidden],#digital .object-lens[hidden] { display: none; }
+@media(min-width:901px) and (min-aspect-ratio:6/5) {
+  #viewport > #digital.scene { --artifact-height: clamp(460px,78svh,870px); }
+}
+@media(max-width:650px),(max-aspect-ratio:6/5) {
+  #viewport > #digital.scene {
+    --artifact-height: clamp(380px,66svh,710px);
+    --artifact-run: clamp(490px,72svh,720px);
+  }
+  #digital .inscription-cue:is([data-cue="complete"],[data-cue="glaze"],[data-cue="cloud"]) { left: 6%; top: 6%; }
+  #digital .inscription-cue[data-cue="rim"] { right: 6%; bottom: 14%; }
+  #digital .inscription-cue h2 { font-size: clamp(29px,7.5vw,48px); }
+  #digital .inscription-cue p { max-width: 28em; margin-top: 6px; font-size: 14px; line-height: 1.55; }
+  #digital .artifact-actions { left: 5%; gap: 0 12px; }
+  #digital .artifact-actions :is(button,a),#digital .object-lens { font-size: 13px; }
+  #digital .object-lens { right: 5%; padding-inline: 9px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #viewport > #digital.scene { --artifact-run: 0px; }
+  #digital .artifact-presentation { transform: none !important; }
+}

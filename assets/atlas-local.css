@@ -1,0 +1,60 @@
+.museum-atlas .atlas-target[data-atlas-target],
+.museum-atlas .atlas-venue-label[data-atlas-venue-label] {
+  color: #fff9ef !important;
+  background: #953c2c !important;
+  border: 1.5px solid #fff4df;
+  border-radius: 5px;
+  box-shadow: 0 2px 9px #412d2040;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.museum-atlas .atlas-target[data-atlas-target] {
+  padding: 0 10px !important;
+  min-height: 40px;
+  transform: translate(-16px,-50%);
+}
+.museum-atlas .atlas-target[data-atlas-target] i {
+  background: #f9e1b9;
+  box-shadow:none;
+}
+.museum-atlas .atlas-target[data-atlas-target] i::before { display:none; }
+.museum-atlas .atlas-target[data-atlas-target] span {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  background:none;
+  text-shadow:none;
+  font-weight:650;
+}
+.museum-atlas .atlas-target[data-atlas-target]::after { content:"›"; font-size:17px; }
+.museum-atlas .atlas-venue-label[data-atlas-venue-label] {
+  padding: 9px 11px;
+  min-height: 40px;
+  gap:8px;
+  text-decoration:none;
+}
+.museum-atlas .atlas-venue-label[data-atlas-venue-label] strong { font: 650 14px/1.3 sans-serif; letter-spacing:.04em; }
+.museum-atlas .atlas-venue-label[data-atlas-venue-label]::before { display:none; }
+.museum-atlas .atlas-venue-label[data-atlas-venue-label]::after {
+  width:2px;
+  height:var(--stem-length,18px);
+  bottom:calc(-1 * var(--stem-length,18px));
+  background:#823622;
+  box-shadow:0 0 0 1px #fff7e5bf;
+}
+.museum-atlas .atlas-venue-label .atlas-link-action { color:#fff1ce; font:600 11px/1.3 sans-serif; border-left:1px solid #ffffff70; padding-left:7px; }
+.museum-atlas .atlas-venue-label .atlas-pin-point {position:absolute;left:50%;top:calc(100% + var(--stem-length,18px));width:9px;height:9px;border-radius:50%;background:#953c2c;border:2px solid #fff4df;transform:translate(-42%,-50%);}
+.museum-atlas .atlas-target[data-atlas-target]:is(:hover,:focus-visible),
+.museum-atlas .atlas-venue-label[data-atlas-venue-label]:is(:hover,:focus-visible) { background:#713122!important; outline:2px solid #fff4df; outline-offset:2px; }
+.museum-atlas .atlas-road-names {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;}
+.museum-atlas .atlas-road-name {
+  position:absolute;left:0;top:0;transform-origin:center;
+  color:#39433c;font: 600 14px/1.1 "Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:.08em;
+  white-space:nowrap;
+  -webkit-text-stroke:3.5px #fffaf0;paint-order:stroke fill;
+  text-shadow:0 0 2px #fffbf2;
+}
+@media(max-width:619px) {
+  .museum-atlas .atlas-target[data-atlas-target], .museum-atlas .atlas-venue-label[data-atlas-venue-label] {min-height:44px;}
+  .museum-atlas .atlas-road-name {font-size:12px;letter-spacing:.04em;}
+}

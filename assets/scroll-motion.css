@@ -1,0 +1,51 @@
+/* Scroll position supplies the clock. Reading text, links and the footer stay still. */
+@keyframes museum-drift {
+  from { translate: 0 var(--drift-from, 0px) }
+  to   { translate: 0 var(--drift-to, 0px) }
+}
+@keyframes museum-title {
+  from { translate: 0 20px; opacity: .78 }
+  to   { translate: 0 0; opacity: 1 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #viewport #hero :is(.museum-folios,.arrival-masthead) { view-timeline: --opening block }
+    #viewport #hero :is(.folio-stage,.arrival-landscape) {
+      --drift-to: clamp(25px,5svh,48px);
+      animation: museum-drift linear both;
+      animation-timeline: --opening;
+      animation-range: exit 0% exit 100%;
+    }
+    #viewport :is(.visit-hall,.visit-building,.about-photo,.venue-feature,.feature-story,.temp-card,.lushan-scenery) {
+      view-timeline: --plate block;
+    }
+    #viewport #visit .visit-hall { --drift-from: 24px; --drift-to: -12px }
+    #viewport #visit .visit-building { --drift-from: 42px; --drift-to: -22px }
+    #viewport #about .about-photo,
+    #viewport #news .feature-story,
+    #viewport #temporary .temp-card { --drift-from: 17px; --drift-to: -3px }
+    #viewport #museums .venue-feature { --drift-from: 0px; --drift-to: -10px }
+    #viewport #overview .lushan-scenery { --drift-from: 28px; --drift-to: -28px }
+    #viewport #visit :is(.visit-hall,.visit-building),
+    #viewport #about .about-photo,
+    #viewport #news .feature-story,
+    #viewport #temporary .temp-card,
+    #viewport #museums .venue-feature,
+    #viewport #overview .lushan-scenery__mountains {
+      animation: museum-drift linear both;
+      animation-timeline: --plate;
+      animation-range: cover 0% cover 100%;
+    }
+    #viewport>.scene:not(#digital) :is(.section-heading,.visit-heading) { view-timeline: --heading block }
+    #viewport>.scene:not(#digital) :is(.section-heading,.visit-heading) h2 {
+      animation: museum-title linear both;
+      animation-timeline: --heading;
+      animation-range: cover 0% cover 36%;
+    }
+  }
+  @media(max-width:620px) {
+    #viewport #visit .visit-hall { --drift-from: 12px; --drift-to: -6px }
+    #viewport #visit .visit-building { --drift-from: 23px; --drift-to: -10px }
+  }
+}
+#visit .visit-time,#hero .arrival-service [data-visit-value="hours"] { display:inline-block; }

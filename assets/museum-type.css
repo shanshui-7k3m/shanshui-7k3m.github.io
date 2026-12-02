@@ -1,0 +1,22 @@
+/* Type sizes follow the role of an exhibit label, caption or section title. */
+:root {
+  --museum-heading-font: var(--serif, "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif);
+  --museum-section-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  --museum-subheading-size: clamp(1.375rem, 1.8vw, 1.75rem);
+  --museum-card-size: clamp(1.125rem, 1.35vw, 1.375rem);
+  --museum-body-size: 1rem;
+  --museum-meta-size: .875rem;
+  --museum-action-size: .875rem;
+  --museum-heading-tracking: .07em;
+  --museum-title-rule: #924637;
+  --museum-mark-width: .20em;
+  --museum-mark-height: .76em;
+  --museum-title-indent: .64em;
+  --museum-card-surface: #fbf8f0;
+  --museum-card-border: 1px solid #d1c8b5;
+  --museum-card-inset: clamp(10px, 1.2vw, 18px);
+  --museum-heading-mark:
+    linear-gradient(var(--museum-title-rule), var(--museum-title-rule)) left top / 2px 80% no-repeat,
+    linear-gradient(var(--museum-title-rule), var(--museum-title-rule)) right bottom / 1px 80% no-repeat;
+}
+:root:lang(en) { --museum-heading-tracking: .015em; }

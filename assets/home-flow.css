@@ -1,0 +1,234 @@
+/* Landing page and galleries share the document's single vertical scroll. */
+:root{
+  --flow-gutter:clamp(24px,6.8vw,126px);
+  --flow-pad:clamp(26px,2.8vw,48px);
+  --flow-width:1380px;
+  --flow-paper:#f6f2e9;
+}
+html.alternate-edition{--flow-paper:#f1f2e8}
+html{height:auto;min-height:100%;overflow-x:clip;overflow-y:auto;scrollbar-gutter:stable;background-color:var(--flow-paper)}
+body{height:auto;min-height:100%;overflow:visible;background-color:var(--flow-paper)}
+html:has(dialog[open]){overflow-y:hidden}
+#viewport{
+  display:block;position:relative;height:auto;min-height:0;overflow:visible;
+  padding-top:var(--museum-header-height);
+  background:var(--flow-paper);
+}
+#viewport>.scene{
+  opacity:1;visibility:visible;pointer-events:auto;transition:none;
+  scroll-margin-top:var(--museum-header-height);
+}
+#viewport>.scene:not(#digital){
+  display:block;position:relative;inset:auto;transform:none;z-index:auto;height:auto;min-height:0;
+  max-height:none;overflow:visible;
+}
+#viewport>.scene:not(#digital)>.scene-scroll{
+  display:block;position:relative;inset:auto;width:100%;height:auto;max-height:none;
+  min-height:0;overflow:visible;overscroll-behavior:auto;
+  padding:var(--flow-pad) var(--flow-gutter);scroll-padding:0;
+}
+#viewport>.scene:not(#digital)>.scene-scroll>.scene-inner,
+#viewport #visit .visit-inner{
+  margin-inline:auto;width:100%;max-width:var(--flow-width);min-height:0;
+}
+#viewport>.scene:not(#digital) :is(.reveal-item,.section-heading){
+  opacity:1;visibility:visible;transform:none;transition:none;
+}
+#viewport>.scene#hero>.arrival-scroll{
+  --poster-min:340px;
+  display:grid;grid-template-rows:minmax(var(--poster-min),1fr) auto auto;
+  min-height:calc(100svh - var(--museum-header-height));
+  min-height:calc(100dvh - var(--museum-header-height));
+  padding:0;
+}
+#viewport #hero.arrival-hero .museum-folios{
+  height:auto;min-height:0;padding-top:0;
+  grid-template-rows:minmax(0,1fr) auto;
+}
+#viewport #hero .arrival-services{width:100%;min-height:88px;padding-block:16px 18px}
+#viewport #hero .arrival-copy,#viewport #hero .arrival-landscape,
+#viewport #hero .arrival-service,#viewport #visit .visit-info,
+#viewport #visit .visit-hall img,#viewport #visit .visit-building img,
+#viewport #news .news-feature :is(img,h3),#viewport #temporary .temporary-image,
+#viewport #footer :is(.footer-brand,.footer-bottom),#viewport #collection .artifact-card :is(img,p){
+  animation:none;
+}
+#viewport>.scene:not(#digital) :is(.section-heading,.visit-heading){
+  margin:0 0 clamp(20px,2vw,32px);max-width:none;
+}
+#viewport :is(.section-heading,.visit-heading) h2{
+  position:relative;
+  margin:0;
+  padding-inline-start:var(--museum-title-indent);
+  font:500 var(--museum-section-size)/1.25 var(--museum-heading-font);
+  letter-spacing:var(--museum-heading-tracking);
+  text-align:start;
+  overflow-wrap:break-word;
+}
+#viewport :is(.section-heading,.visit-heading) h2::before{
+  content:"";position:absolute;inset-inline-start:0;top:.625em;
+  width:var(--museum-mark-width);height:var(--museum-mark-height);
+  transform:translateY(-50%);background:var(--museum-heading-mark);
+}
+#viewport .section-heading > div:first-child {min-width:0}
+#viewport :is(.section-heading .plain-action,.collection-filters button){
+  font-size:var(--museum-action-size);line-height:1.5;
+}
+#viewport :is(.digital-subheading,.notices h3,.about-venues h3,.venue-feature h3){
+  font:500 var(--museum-subheading-size)/1.35 var(--museum-heading-font);
+  letter-spacing:.035em;
+}
+#viewport :is(.visit-option h3,.feature-story h3,.venue-title,.show-caption strong),
+#viewport #overview-grid .card-label,#viewport #scan-gallery strong,
+#viewport #artifact-grid .artifact-card p{
+  font:500 var(--museum-card-size)/1.42 var(--museum-heading-font);
+  letter-spacing:.025em;
+}
+#viewport :is(.venue-feature-copy p,.about-venues p,.news-row){
+  font-size:var(--museum-body-size);line-height:1.75;
+}
+#viewport :is(.card-type,.model-caption,.object-number,.about-photo figcaption,
+              .visit-photo figcaption,.feature-story-caption p,.venue-summary),
+#viewport #scan-gallery small,#viewport #artifact-grid .object-card-foot .plate-category{
+  font-size:var(--museum-meta-size);line-height:1.55;
+}
+#viewport :is(.card-action,.gallery-action,.about-venues a){
+  font-size:var(--museum-action-size);line-height:1.5;
+}
+#viewport #permanent{overflow-x:clip}
+#viewport #permanent .permanent-gallery{max-width:none}
+#viewport #permanent #poster-grid.permanent-rail{
+  width:100%;max-width:100%;margin:0;padding-inline-end:0;
+}
+#viewport #visit .visit-images{padding-block:0}
+#viewport #visit .visit-grid{align-items:center}
+#viewport #visit .visit-images::before{max-height:75%;top:-16px}
+#viewport #overview #overview-grid,
+#viewport #overview :is(.digital-subheading,.scan-catalog){max-width:none}
+#viewport #overview .scan-catalog{margin-top:clamp(28px,3vw,52px)}
+#viewport #overview .overview-card[data-slot]{grid-column:auto;justify-self:stretch;width:100%}
+#viewport #overview .overview-card[data-slot] .overview-image{
+  display:block;width:100%;height:clamp(125px,15.5vw,252px);object-fit:contain;
+}
+#viewport #footer .footer-layout{min-height:0;gap:clamp(32px,5vw,76px)}
+#viewport #footer .footer-main{flex:0 0 auto}
+#viewport #footer .footer-bottom{margin-top:0}
+#viewport #footer .footer-landscape{height:72%;opacity:.15}
+#progress{display:none!important}
+
+/* One sheet under the whole page. Section-sized tiles would restart at every heading. */
+#viewport > .scene:is(#hero,#visit,#digital,#overview,#news,#museums,#permanent,#temporary,#collection,#about){
+  background:transparent;border-block:0;
+}
+#viewport #hero .arrival-services{background:transparent}
+#viewport #hero .arrival-services::before,#viewport #hero .arrival-services::after{content:none}
+#viewport :is(#visit,#museums,#footer){isolation:isolate}
+#viewport :is(#visit,#museums,#footer)>.scene-scroll{z-index:1}
+#viewport #visit::before,#viewport #visit::after,#viewport #museums::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;background-repeat:no-repeat;
+  mix-blend-mode:multiply;
+}
+/* The relief and the handscroll extend across the actual section boundaries. */
+#viewport #visit::before{
+  right:0;top:clamp(-128px,-7vw,-76px);width:min(65%,960px);height:clamp(212px,26vw,360px);
+  background-image:url("images/mountain-relief.webp");background-size:cover;background-position:48% 48%;
+  opacity:.24;
+  mask-image:radial-gradient(ellipse 79% 46% at 94% 45%,#000 23%,#000b 56%,transparent);
+}
+#viewport #visit::after{
+  left:0;bottom:clamp(-132px,-9vw,-85px);width:min(88%,1230px);height:clamp(220px,24vw,346px);
+  background-image:url("images/lushan-handscroll.webp");background-size:cover;background-position:65% 36%;
+  opacity:.42;filter:saturate(.66);
+  mask-image:radial-gradient(ellipse 66% 47% at 37% 53%,#000 24%,#000b 59%,transparent);
+}
+#viewport #visit .visit-images::before{
+  mask-image:radial-gradient(ellipse at center,#000 24%,transparent 72%);
+}
+#viewport #overview .lushan-scenery{
+  inset:clamp(-196px,-13vw,-92px) 0 auto;height:clamp(263px,33vw,440px);
+  overflow:hidden;contain:paint;mix-blend-mode:multiply;
+  mask-image:radial-gradient(ellipse 69% 44% at 93% 53%,#000 25%,#000b 61%,transparent);
+}
+#viewport #overview .lushan-scenery__mountains{
+  inset:0;width:100%;height:100%;object-fit:cover;object-position:73% 50%;
+  mask-image:none;opacity:.52;filter:saturate(.58);
+}
+#viewport #overview .lushan-scenery::after{content:none}
+#viewport #news .lushan-news-margin{inset:-60px 0 auto;height:200px}
+#viewport #news .lushan-news-margin img{top:0;right:2%;opacity:.21}
+#viewport #museums::before{
+  right:0;top:clamp(-110px,-8vw,-60px);width:min(52%,760px);height:clamp(144px,20vw,270px);
+  background-image:url("images/paper-relief.webp");background-size:95% auto;background-position:center 50%;
+  opacity:.28;mask-image:radial-gradient(ellipse 60% 48% at 59% 50%,#000 15%,transparent);
+}
+#viewport > #footer.scene{background-color:#eee8dc;border-top:1px solid var(--folio-edge,#d2c8b6)}
+html.alternate-edition #viewport > #footer.scene{background-color:#e6eade}
+@media(min-width:821px){
+  #viewport #hero .museum-folios{background:transparent}
+  #viewport #hero [data-page="porcelain"] .folio-field{
+    background:radial-gradient(ellipse at 77% 37%,var(--wash),var(--edge) 83%);
+  }
+  /* The edge follows the ridgeline in the site's Lushan handscroll. */
+  #viewport #hero .folio-field::after{
+    content:"";position:absolute;inset:auto 0 -1px;z-index:0;pointer-events:none;
+    height:clamp(88px,20%,132px);background:var(--flow-paper);
+    mask:url("images/handscroll-mist-mask.webp") 50% 100% / 100% 100% no-repeat;
+  }
+  #viewport #hero .folio-rail{
+    --ink:#35392f;--quiet:#605a50;
+    padding-inline:var(--flow-gutter);border:0;background:transparent;
+  }
+  #viewport #hero [data-page="bronze"] .folio-field{padding-bottom:5px}
+  #viewport #hero [data-page="bronze"] :is(.folio-caption,.folio-read){
+    position:relative;z-index:2;color:#44382c;
+  }
+  #viewport #hero .folio-tabs button[aria-pressed=true]::before{inset:auto 0 11px;height:2px}
+}
+@media(max-width:820px){
+  :root{--flow-gutter:clamp(20px,4.5vw,38px);--flow-pad:clamp(24px,4vw,32px)}
+  #viewport>.scene#hero>.arrival-scroll{
+    grid-template-rows:minmax(0,1fr) auto auto;
+    height:max(260px,calc(100svh - var(--museum-header-height)));
+    height:max(260px,calc(100dvh - var(--museum-header-height)));
+    min-height:0;
+  }
+  #viewport #hero .arrival-services{
+    grid-template-columns:repeat(5,minmax(0,1fr));gap:0;
+    min-height:0;padding:4px max(4px,2vw) max(5px,env(safe-area-inset-bottom));
+  }
+  #viewport #hero .arrival-services .arrival-service{
+    grid-column:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-width:0;min-height:51px;gap:4px;padding:4px 1px;text-align:center;
+  }
+  #viewport #hero .arrival-services .arrival-service::after{display:none}
+  #viewport #hero .arrival-services .arrival-icon{width:21px;height:21px;margin:0}
+  #viewport #hero .arrival-services strong{font-size:clamp(12px,2.9vw,14px);line-height:1.2;letter-spacing:0}
+  #viewport #hero .arrival-services .arrival-service small{
+    display:block;position:absolute;width:1px;height:1px;overflow:hidden;
+    margin:-1px;padding:0;clip-path:inset(50%);white-space:nowrap;
+  }
+  #viewport #overview .overview-card[data-slot] .overview-image{height:clamp(140px,29vw,220px)}
+}
+@media(max-width:620px){
+  #viewport #hero .arrival-copy{margin:0;padding:0}
+  #viewport #hero .arrival-landscape{
+    inset:0;width:100%;height:100%;object-position:62% 52%;
+    mask-image:linear-gradient(180deg,#0008,#000 20%,#000 74%,#000e 83%,#0007 94%,transparent);
+  }
+  #viewport #visit::before{width:77%;top:-62px;height:168px;background-position:56% center;opacity:.23}
+  #viewport #visit::after{width:98%;height:213px;bottom:-94px;background-position:72% 50%}
+  #viewport #overview .lushan-scenery{top:-101px;height:223px;mask-image:radial-gradient(ellipse 81% 45% at 88% 51%,#000 20%,#000b 58%,transparent)}
+  #viewport #overview .section-heading{flex-wrap:wrap;row-gap:6px}
+  #viewport #overview .section-heading .plain-action{min-height:44px}
+  #viewport #news .lushan-news-margin{top:-46px;height:129px}
+  #viewport #visit .visit-grid{gap:23px}
+  #viewport #visit .visit-images{gap:12px}
+  #viewport #footer .footer-layout{gap:28px}
+  #viewport #footer .footer-landscape{height:40%}
+  #viewport #overview .overview-card[data-slot] .overview-image{height:clamp(118px,34vw,194px)}
+}
+@media (orientation:landscape) and (max-width:820px) and (max-height:520px){
+  #viewport #hero .arrival-services{padding-block:2px}
+  #viewport #hero .arrival-services .arrival-service{min-height:43px;flex-direction:row;gap:6px}
+  #viewport #hero .arrival-services .arrival-icon{width:19px;height:19px}
+}
